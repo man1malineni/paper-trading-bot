@@ -153,6 +153,10 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
       <div id="chart"></div>
     </div>
     <div class="glass pad" style="margin-top:18px">
+      <h3 style="margin-top:0">Open positions</h3>
+      <div id="openList"></div>
+    </div>
+    <div class="glass pad" style="margin-top:18px" id="manualCard">
       <h3 style="margin-top:0">Log a closed trade</h3>
       <form id="tradeForm" class="row" autocomplete="off">
         <label>Filled (opened) <input type="date" id="tOpen"></label>
@@ -242,7 +246,7 @@ const GROUPS = [
 const CHECKS = ["Pulling daily price data for my watchlist","Bot reads charts and labels patterns","Written rules for entries and exits","Paper trading account connected","Daily review of what the bot got right and wrong"];
 const START_BAL = 20000;
 const SIGNALS = ["Trend direction","Breakout","Support / resistance","Moving average cross","RSI","Volume spike","News catalyst","Earnings","Market (S&P) direction"];
-let S = {start:"2026-12-24",checks:[],trades:[],notes:[],dataLog:[],newsLog:[],newsStats:null};
+let S = {start:"2026-12-24",checks:[],trades:[],notes:[],dataLog:[],newsLog:[],newsStats:null,open:[],pending:[]};
 let selected = null; const cache = {}; const open = new Set();
 const $ = id => document.getElementById(id);
 const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -272,10 +276,31 @@ async function callClaude(body){
   return JSON.parse(txt.slice(txt.indexOf("{"), txt.lastIndexOf("}")+1));
 }
 
+const HOSTED=/github\.io$/.test(location.hostname);
+function showBotData(t){
+  const rows=S.dataLog.filter(r=>r.ticker===t).sort((a,b)=>a.date.localeCompare(b.date));
+  const last=rows[rows.length-1], prev=rows[rows.length-2];
+  const news=S.newsLog.filter(n=>n.ticker===t).sort((a,b)=>(b.published||"").localeCompare(a.published||"")).slice(0,6);
+  let h=`<div class="name">${esc(t)} · ${esc(nameOf(t))}</div>`;
+  if(last){
+    const chg=prev?((last.close/prev.close-1)*100):null;
+    h+=`<div><span class="big">$${last.close.toFixed(2)}</span>${chg!=null?`<span class="chg ${chg>=0?"up":"down"}">${fmt(chg)}</span>`:""}</div>
+    <div class="fine" style="margin-top:2px">Last close logged by the bot on ${esc(last.date)}${chg!=null?" (change vs the previous logged day)":""}</div>`;
+    if(last.rsi!=null&&!isNaN(last.rsi)){
+      const chip=(ok,txt)=>`<span class="chip" style="${ok?"":"opacity:.45"}">${ok?"✓":"✗"} ${txt}</span>`;
+      h+=`<h3>What the bot sees</h3><p>${chip(last.trend,"Uptrend")}${chip(last.breakout,"Breakout")}${chip(last.volume,"Volume spike")}${chip(last.rsiOk,"RSI in range ("+last.rsi.toFixed(0)+")")}${chip(last.marketOk,"Market healthy")}</p>
+      <p class="lede">${last.signal?"All entry rules were met on this day.":"The entry rules were not all met on this day, so no trade would be queued."}</p>`;
+    }
+  } else h+=`<div class="empty" style="padding:30px 0">The bot has no saved data for ${esc(t)} yet.</div>`;
+  h+=`<h3>Headlines the bot saved</h3>`+(news.length?`<div class="news">`+news.map(n=>`<div class="n"><b>${esc(n.headline)}</b><small>${esc(n.source||"")} · ${esc(n.published||"")}</small><p><span class="chip">${esc(n.category)}</span><span class="chip">${esc(n.tone)}</span></p></div>`).join("")+`</div>`:`<p class="name">No headlines saved for ${esc(t)} yet.</p>`);
+  h+=`<p class="fine" style="margin-top:22px">This is the bot's own daily log, not live prices. It updates after each weekday run. The bot logs its own paper trades.</p>`;
+  $("detail").innerHTML=h;
+}
 async function pick(t){
   selected=t;
   document.querySelectorAll(".item").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
   if(cache[t]) return showInfo(t,cache[t]);
+  if(HOSTED) return showBotData(t);
   $("detail").innerHTML = head(t)+`<div class="load"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div><p class="fine">Searching the web for the latest on ${esc(t)}...</p>`;
   try{
     const info = await callClaude({tools:[{type:"web_search_20250305",name:"web_search"}],
@@ -283,7 +308,7 @@ async function pick(t){
       messages:[{role:"user",content:`Latest info for ${t} (${nameOf(t)}). Return JSON: {"price":number|null,"changePct":number|null,"asOf":"short time note","summary":"2 sentences on what it is and how it has been trading lately","news":[{"headline":"...","source":"...","when":"...","takeaway":"one sentence on why it matters to a trader"}]}. Give the 4 newest news items.`}]});
     cache[t]=info; if(selected===t) showInfo(t,info);
   }catch(err){
-    if(selected===t) $("detail").innerHTML = head(t)+`<div class="err">Couldn't load live data for ${esc(t)}. Live lookups only work when this page runs inside Claude. Try again, or check the ticker on Yahoo Finance or Google Finance.</div><p style="margin-top:16px"><button class="btn ghost" onclick="delete cache['${t}'];pick('${t}')">Retry</button></p>`;
+    if(selected===t) showBotData(t);
   }
 }
 function head(t,info){
@@ -356,9 +381,21 @@ function render(){
       ${pts.map((v,i)=>i?`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${ps[i-1]>0?"#4DF0B0":"#FF6B8B"}"/>`:"").join("")}</svg>
       <p class="fine" style="margin:4px 0 0">Account balance after each trade. Dashed line is your $20,000 start.</p>`;
   } else $("chart").innerHTML="";
-  renderTable(); renderJournal();
+  renderTable(); renderJournal(); renderOpen();
 }
 
+function renderOpen(){
+  const P=S.open||[], W=S.pending||[];
+  let h="";
+  if(P.length){
+    h+=`<div class="scroll"><table><tr><th>Ticker</th><th>Shares</th><th>Filled</th><th>Entry</th><th>Last</th><th>Stop</th><th>Target</th><th>Money in</th><th>Open P/L</th></tr>`+
+    P.map(p=>{const pl=(p.last-p.entry)*p.qty;return `<tr><td><b>${esc(p.ticker)}</b></td><td>${p.qty}</td><td>${esc(p.fillDate)}</td><td>${p.entry.toFixed(2)}</td><td>${p.last.toFixed(2)}</td><td>${p.stop.toFixed(2)}</td><td>${p.target.toFixed(2)}</td><td>${usd(p.entry*p.qty)}</td><td class="${pl>=0?"up":"down"}"><b>${usdS(pl)}</b></td></tr>`}).join("")+`</table></div>`;
+  }
+  if(W.length) h+=`<p class="name" style="margin-top:10px">Waiting to fill at the next open: ${W.map(w=>esc(w.ticker)).join(", ")}</p>`;
+  if(!P.length&&!W.length) h=`<p class="name">No open positions. The bot opens and closes paper trades by itself once paper trading starts on trading day 31. Each trade appears here and in the list below, with its own journal entry.</p>`;
+  if(typeof S.cash==="number") h+=`<p class="fine">Cash available: ${usd(S.cash)}</p>`;
+  $("openList").innerHTML=h;
+}
 function renderTable(){
   if(!S.trades.length){ $("table").innerHTML=`<tr><td style="color:var(--muted);border:0;padding:24px 0">No trades yet. Pick a stock in Markets, then log the bot's first paper trade above.</td></tr>`; return; }
   $("table").innerHTML = `<tr><th>Closed</th><th>Ticker</th><th>Side</th><th>Shares</th><th>Entry</th><th>Exit</th><th>P/L</th><th></th><th></th></tr>` +
@@ -438,12 +475,76 @@ $("tradeForm").onsubmit=e=>{e.preventDefault();
 $("noteForm").onsubmit=e=>{e.preventDefault();const t=$("nText").value.trim();if(!t)return;
   S.notes.unshift({date:new Date().toISOString().slice(0,10),text:t});e.target.reset();renderJournal()};
 $("clearBtn").onclick=()=>{S={start:"",checks:[],trades:[],notes:[],dataLog:[],newsLog:[],newsStats:null};open.clear();render();renderData();renderNews()};
+/* news */
+const NCATS=[["earnings",["earnings","revenue","profit","quarter","guidance","eps","forecast","outlook"]],["analyst",["upgrade","downgrade","price target","analyst","rating","initiates"]],["legal/regulatory",["lawsuit","sues","sued","antitrust","probe","investigation","regulator","fine","ban","tariff","sec","doj","ftc","export"]],["deal",["acquire","acquisition","merger","buyout","stake","deal"]],["product/AI",["launch","unveil","ai","chip","model","product","partnership","contract","announces"]],["macro/market",["fed","inflation","rates","jobs","gdp","market","stocks","dow","nasdaq","recession"]]];
+const NPOS=new Set("beat beats surge surges soar soars jump jumps record rally gain gains upgrade raises strong wins growth boost".split(" "));
+const NNEG=new Set("miss misses plunge plunges fall falls drop drops slump cut cuts downgrade lawsuit probe fine ban weak warns warn decline fear tumble tumbles slide slides".split(" "));
+function tagNews(h){
+  const low=h.toLowerCase(), w=new Set(low.match(/[a-z&\/']+/g)||[]);
+  const cat=(NCATS.find(([c,k])=>k.some(x=>x.includes(" ")?low.includes(x):w.has(x)))||["other"])[0];
+  let p=0,n=0; w.forEach(x=>{if(NPOS.has(x))p++; if(NNEG.has(x))n++;});
+  return {category:cat,tone:p>n?"positive":n>p?"negative":"neutral"};
+}
+function renderNews(){
+  const st=S.newsStats;
+  let h="";
+  if(st&&st.measured){
+    const rows=o=>Object.entries(o).sort((a,b)=>b[1].n-a[1].n).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.n}</td><td class="${v.avg_abnormal_pct>=0?"up":"down"}"><b>${v.avg_abnormal_pct>=0?"+":""}${v.avg_abnormal_pct}%</b></td><td>${v.pct_up}%</td><td>${v.enough_data?'<span class="tag w">Can influence trades</span>':'<span class="tag" style="background:rgba(255,199,107,.15);color:#FFC76B">Not enough data</span>'}</td></tr>`).join("");
+    h=`<p class="fine" style="margin:0 0 8px">${st.measured} of ${st.headlines} headlines measured so far (the rest are too recent). Move is the stock's 2-day return minus the S&amp;P 500's.</p>
+    <div class="scroll"><table><tr><th>Category</th><th>Measured</th><th>Avg move vs S&amp;P</th><th>Went up</th><th>Status</th></tr>${rows(st.by_category)}</table></div>
+    <div class="scroll"><table><tr><th>Tone</th><th>Measured</th><th>Avg move vs S&amp;P</th><th>Went up</th><th>Status</th></tr>${rows(st.by_tone)}</table></div>
+    <p class="fine">This shows association, not cause. Many things move a stock at once, and small samples are noisy.</p>`;
+  } else h=`<div class="empty" style="padding:24px 0">No impact stats yet. The bot saves headlines every day and needs a few days of prices after each one before it can measure anything. ${st?`So far: ${st.headlines} headlines saved.`:""}</div>`;
+  $("nstats").innerHTML=h;
+  const L=[...S.newsLog].sort((a,b)=>(b.published||b.seen_on||"").localeCompare(a.published||a.seen_on||"")).slice(0,60);
+  $("nlog").innerHTML=L.length?L.map(n=>`<div class="n" style="margin-bottom:8px"><b>${esc(n.headline)}</b><small>${esc(n.ticker)} · ${esc(n.source||"")} · ${esc(n.published||n.seen_on||"")}</small><p><span class="chip">${esc(n.category)}</span><span class="chip">${esc(n.tone)}</span></p></div>`).join(""):`<p class="name">No headlines saved yet.</p>`;
+}
+function saveHeadlines(t,info){
+  let n=0; const d=today();
+  (info.news||[]).forEach(x=>{ if(!x.headline||S.newsLog.some(y=>y.ticker===t&&y.headline===x.headline)) return;
+    const g=tagNews(x.headline);
+    S.newsLog.push({ticker:t,headline:x.headline,source:x.source||"",published:d,category:g.category,tone:g.tone,seen_on:d}); n++; });
+  renderNews(); return n;
+}
+/* data log */
+const TICKERS = GROUPS.flatMap(g=>g[1].map(i=>i[0]));
+const today = () => new Date().toISOString().slice(0,10);
+function renderData(){
+  const L=S.dataLog, days=new Set(L.map(r=>r.date)), tk=new Set(L.map(r=>r.ticker));
+  const live=L.filter(r=>r.source==="Bot log").length, back=L.length-live;
+  $("dstats").innerHTML=[[days.size,"trading days logged"],[tk.size,"tickers"],[L.length,"data points"],[live,"from bot runs"],[back,"backfilled"]]
+    .map(([b,t])=>`<div class="stat"><b>${b}</b><span>${t}</span></div>`).join("");
+  const rows=[...L].sort((a,b)=>b.date.localeCompare(a.date)||a.ticker.localeCompare(b.ticker)).slice(0,300);
+  $("dtable").innerHTML = rows.length
+    ? `<tr><th>Date</th><th>Ticker</th><th>Close</th><th>Source</th></tr>`+rows.map(r=>`<tr><td>${esc(r.date)}</td><td><b>${esc(r.ticker)}</b></td><td>${r.close!=null?"$"+Number(r.close).toFixed(2):"–"}</td><td>${r.source==="Bot log"?'<span class="tag w">Bot log</span>':'<span class="tag" style="background:rgba(255,199,107,.15);color:#FFC76B">Backfilled '+esc(r.addedOn)+'</span>'}</td></tr>`).join("")+(L.length>300?`<tr><td colspan="4" style="color:var(--muted)">Showing the newest 300 of ${L.length} rows.</td></tr>`:"")
+    : `<tr><td style="color:var(--muted);border:0;padding:24px 0">No data yet. It loads automatically from the bot's saved log.</td></tr>`;
+}
+$("backfillBtn").onclick=async()=>{
+  if(!S.start){ $("bfStatus").textContent="Set a start date in the Journal tab first."; return; }
+  const btn=$("backfillBtn"); btn.disabled=true; let n=0;
+  for(const t of TICKERS.slice(0,12)){
+    $("bfStatus").textContent=`Looking up ${t}...`;
+    try{
+      const out=await callClaude({tools:[{type:"web_search_20250305",name:"web_search"}],
+        system:"You are a market data assistant. Use web search. Respond with ONLY a JSON object, no markdown. Never guess a price: omit any day you cannot find.",
+        messages:[{role:"user",content:`Daily closing prices for ${t} for each US trading day from ${S.start} through ${today()}. Return {"rows":[{"date":"YYYY-MM-DD","close":number}]}. Skip weekends and market holidays.`}]});
+      for(const r of (out.rows||[])){
+        if(!/^\d{4}-\d{2}-\d{2}$/.test(r.date)||typeof r.close!=="number") continue;
+        if(S.dataLog.some(x=>x.date===r.date&&x.ticker===t)) continue;
+        S.dataLog.push({date:r.date,ticker:t,close:r.close,source:"Backfilled",addedOn:today()}); n++;
+      }
+    }catch(e){ /* skip this ticker */ }
+    renderData();
+  }
+  btn.disabled=false;
+  $("bfStatus").textContent = n?`Added ${n} data points, tagged "Backfilled ${today()}". They come from web search and may be off. They are not saved.`:"Couldn't look anything up. Live lookups only work while this page runs inside Claude.";
+};
 function applyImport(d){
   if(!Array.isArray(d.trades)) throw new Error("bad file");
   S.start=d.start||S.start;
   S.trades=d.trades.map(t=>({...t,qty:+t.qty,in:+t.in,out:+t.out,stop:t.stop?+t.stop:null,target:t.target?+t.target:null,signals:t.signals||[],why:t.why||"",conf:t.conf||"Medium"}));
   S.notes=(d.notes||[]).map(n=>({date:n.date,text:n.text}));
-  S.newsLog=d.news||[]; S.newsStats=d.newsStats||null;
+  S.newsLog=d.news||[]; S.newsStats=d.newsStats||null; S.open=d.open||[]; S.pending=d.pending||[]; S.cash=typeof d.cash==='number'?d.cash:undefined;
   open.clear(); render(); renderNews();
 }
 function applyCsv(text){
@@ -451,7 +552,8 @@ function applyCsv(text){
   for(const ln of lines){ const c=ln.split(","); const date=c[ix("date")], ticker=c[ix("ticker")], close=parseFloat(c[ix("close")]);
     if(!date||!ticker||isNaN(close)) continue;
     const i=S.dataLog.findIndex(x=>x.date===date&&x.ticker===ticker);
-    const row={date,ticker,close,source:"Bot log",addedOn:today()};
+    const g=k=>parseFloat(c[ix(k)]);
+    const row={date,ticker,close,sma20:g("sma20"),sma50:g("sma50"),rsi:g("rsi"),atr:g("atr"),trend:c[ix("trend")]==="1",breakout:c[ix("breakout")]==="1",volume:c[ix("volume_spike")]==="1",rsiOk:c[ix("rsi_ok")]==="1",marketOk:c[ix("market_ok")]==="1",signal:c[ix("signal")]==="1",source:"Bot log",addedOn:today()};
     if(i>=0) S.dataLog[i]=row; else S.dataLog.push(row); n++; }
   renderData(); return n;
 }
@@ -482,6 +584,7 @@ async function loadLatest(base,quiet){
 $("ghBtn").onclick=()=>loadLatest(RAW,false);
 
 render(); renderData(); renderNews();
+if(HOSTED){ $("backfillBtn").style.display="none"; $("manualCard").style.display="none"; }
 loadLatest("",true);   // when hosted next to the bot files (GitHub Pages), show live results automatically
 </script>
 </body>

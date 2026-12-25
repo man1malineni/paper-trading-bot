@@ -356,8 +356,14 @@ def export(s, prices):
             "newsContext": t.get("news_context", []), "newsDuring": t.get("news_during", []),
             "why": f"Rules agreed on {t['signal_date']}: {', '.join(t['signals'])}. Filled {t['fill_date']}, closed {t['date']} ({t['exit_reason']}).", "review": t["review"]})
     stats = json.loads(STATS_FILE.read_text()) if STATS_FILE.exists() else None
+    open_pos = [{"ticker": p["ticker"], "qty": p["qty"], "entry": round(p["entry"], 2), "stop": round(p["stop"], 2),
+                 "target": round(p["target"], 2), "fillDate": p["open_date"], "signalDate": p["signal_date"],
+                 "signals": p["signals"], "news": p.get("news", []),
+                 "last": round(prices.get(p["ticker"], p["entry"]), 2)} for p in s["open"]]
+    pending = [{"ticker": p["ticker"], "signalDate": p["signal_date"], "signals": p["signals"]} for p in s["pending"]]
     OUT_FILE.write_text(json.dumps({"start": s["start"], "trades": trades, "notes": s["notes"][::-1],
-                                    "news": load_news()[-300:], "newsStats": stats}, indent=1))
+                                    "news": load_news()[-300:], "newsStats": stats,
+                                    "open": open_pos, "pending": pending, "cash": round(s["cash"], 2)}, indent=1))
 
 if __name__ == "__main__":
     if "--status" in sys.argv:
