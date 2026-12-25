@@ -1,23 +1,28 @@
 # Paper trading bot
 
-A rules-based bot I'm building to learn how markets react to charts and news. It runs on paper money only.
+An automated, rules-based bot I'm building to learn how charts and news move stocks. **Paper money only.**
 
-**Plan:** 30 days collecting data and scoring charts, then 30 days paper trading a $20,000 practice account to measure win rate.
+**Live tracker:** https://man1malineni.github.io/paper-trading-bot/
 
-**What it does each weekday after the US market closes**
+## Plan
+- **Trading days 1-30:** collect daily data, score charts, save and label news. No trades.
+- **Trading days 31-60 (starts Feb 9, 2027):** paper trade a $20,000 practice account and measure the win rate.
+
+## What it does every weekday after the US market closes
 - Downloads daily prices for about 95 stocks and funds across many sectors
 - Scores each chart against fixed rules (trend, breakout, volume, RSI, market direction)
-- Saves news headlines, tags them, and measures how stocks moved afterward
-- During the paper trading phase: opens and closes practice trades with stops, targets and position limits, and writes a review of every win and loss
+- Saves news headlines, labels them, and measures how stocks moved afterward
+- In the paper trading phase: opens and closes practice trades with stops, targets, a 1% risk limit and a cap on positions per sector, then writes a review of every win and loss
 
-**Files**
+## Files
 - `paper_bot.py`: the bot
-- `bot_data/`: its saved log (data, news, state)
-- `tracker_import.json`: the latest results, loaded into my tracker page
-- `trading-bot-log.html`: the tracker interface
+- `watchlist.txt`: extra stocks to track (add one per line)
+- `bot_data/`: the bot's saved log (prices, news, state)
+- `tracker_import.json`: the latest results
+- `index.html`: the tracker page
 - `.github/workflows/daily-bot.yml`: runs the bot automatically every weekday
 
-**Timeline**
+## Timeline
 - Project started: Dec 20, 2026 (planning and building)
 - Bot's first live data log: Dec 24, 2026. The commit history shows every run.
 
