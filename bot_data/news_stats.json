@@ -1,0 +1,33 @@
+{
+ "headlines": 120,
+ "measured": 4,
+ "min_n": 10,
+ "by_category": {
+  "macro/market": {
+   "n": 1,
+   "avg_abnormal_pct": 0.16,
+   "pct_up": 100,
+   "enough_data": false
+  },
+  "other": {
+   "n": 3,
+   "avg_abnormal_pct": 0.14,
+   "pct_up": 100,
+   "enough_data": false
+  }
+ },
+ "by_tone": {
+  "positive": {
+   "n": 1,
+   "avg_abnormal_pct": 0.09,
+   "pct_up": 100,
+   "enough_data": false
+  },
+  "neutral": {
+   "n": 3,
+   "avg_abnormal_pct": 0.16,
+   "pct_up": 100,
+   "enough_data": false
+  }
+ }
+}

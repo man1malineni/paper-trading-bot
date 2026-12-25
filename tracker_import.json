@@ -1,0 +1,2749 @@
+{
+ "start": "2026-12-24",
+ "trades": [],
+ "notes": [
+  {
+   "date": "2026-12-24",
+   "text": "Added 83 tickers to the watchlist (DIA, IWM, AMD, TSM, QCOM, MU, INTC, CRM, ADBE, PLTR, IBM, CSCO, UBER, XLK, SMH, JPM, V, MA, BAC, GS, BRK-B, XLF, LLY, UNH, JNJ, PFE, MRK, ABBV, TMO, XLV, WMT, COST, HD, MCD, NKE, SBUX, TGT, LOW, TJX, ROST, CMG, XLY, ELF, ULTA, EL, LULU, CELH, MNST, ONON, DECK, CROX, ANF, KO, PG, PEP, XLP, XOM, CVX, COP, XLE, CAT, BA, GE, HON, UPS, XLI, NEE, DUK, XLU, PLD, AMT, XLRE, LIN, FCX, NEM, DIS, T, VZ, TLT, AGG, GLD, EFA, EEM); logged today's data and 826 headlines for them. They are tracked from today, not earlier."
+  },
+  {
+   "date": "2026-12-24",
+   "text": "Day 1 (collect phase): scored 12 tickers; 1 met entry rules (AMZN). Market filter: on. News: 120 new headlines saved, 4 of 120 measured against price moves."
+  }
+ ],
+ "news": [
+  {
+   "ticker": "KO",
+   "headline": "Coca-Cola Stock Prediction: A New All-Time High Is Within Reach",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "KO",
+   "headline": "Why A Slice Of Coca-Cola Steadies A Tech Portfolio",
+   "source": "Trefis",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "PG",
+   "headline": "How Many Shares of Procter & Gamble or Clorox Pay $1,000 a Month in Dividends?",
+   "source": "TIKR",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "PG",
+   "headline": "METR report finds Anthropic struggling to monitor its AI agents",
+   "source": "Yahoo Finance Video",
+   "published": "2026-12-24",
+   "category": "product/AI",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "PG",
+   "headline": "Procter & Gamble Gains 20% in 3 Months: Is It Still Worth Buying?",
+   "source": "Zacks",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "positive",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "PG",
+   "headline": "Procter & Gamble Is Up Nearly 26% This Year and Has Raised Its Dividend for 70 Straight Years",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "PG",
+   "headline": "Is Kimberly-Clark Stock's Dividend Safe?",
+   "source": "Trefis",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "PG",
+   "headline": "Bed Bath & Beyond parent company names CFO",
+   "source": "Retail Dive",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "PG",
+   "headline": "Neighborhood Intelligence appoints Kenneth Walker as new CFO",
+   "source": "Retail Insight Network",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "PG",
+   "headline": "Nike's Dividend Is Under Pressure. Here Are 3 Dividend Stocks I'd Rather Own in 2027.",
+   "source": "Motley Fool",
+   "published": "2026-12-22",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "PG",
+   "headline": "Valentino Appoints New Chief Financial Officer",
+   "source": "WWD",
+   "published": "2026-12-22",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "PG",
+   "headline": "Planning for Income at 95, Not 85, Changes What a 62-Year-Old Couple Can Safely Pull From $1.2 Million in Dividends",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-22",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "PEP",
+   "headline": "PepsiCo (PEP) Laps the Stock Market: Here's Why",
+   "source": "Zacks",
+   "published": "2026-12-24",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "PEP",
+   "headline": "A $400,000 Portfolio in PepsiCo, Franklin Templeton and STAG Industrial Yields 4.2% in Dividends. Here\u2019s What Happens if One Cuts",
+   "source": "TIKR",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "negative",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "PEP",
+   "headline": "Want $2,000 a Month In Passive Income? Here\u2019s How Much AT&T Stock It Takes",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "PEP",
+   "headline": "Can Hershey's Salty Snacks Expansion Drive Growth in 2027?",
+   "source": "Zacks",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "positive",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "PEP",
+   "headline": "Prediction: Here's What $10,000 in PepsiCo Could Pay You in Dividends by 2036",
+   "source": "Motley Fool",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "PEP",
+   "headline": "PepsiCo vs. Starbucks: Which Stock Is a Better Buy for 2027?",
+   "source": "Motley Fool",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "PEP",
+   "headline": "The 3 Best Comeback Stocks to Buy for 2027",
+   "source": "Motley Fool",
+   "published": "2026-12-23",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "PEP",
+   "headline": "3 Consumer Staples Stocks for Steady Dividends as Rates Stay Higher",
+   "source": "Simply Wall St.",
+   "published": "2026-12-23",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "PEP",
+   "headline": "Coca-Cola Stock Prediction: A New All-Time High Is Within Reach",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "PEP",
+   "headline": "2 Shopping Days Before Christmas: Stock Up on These Unstoppable Bargain Dividend Giants",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLP",
+   "headline": "Sector Update: Consumer Stocks Higher in Afternoon Trading",
+   "source": "MT Newswires",
+   "published": "2026-12-24",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLP",
+   "headline": "Exchange-Traded Funds, Equity Futures Edge Higher Pre-Bell Thursday Amid Holiday-Shortened Week",
+   "source": "MT Newswires",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLP",
+   "headline": "Sector Update: Consumer Stocks Advance Late Afternoon",
+   "source": "MT Newswires",
+   "published": "2026-12-23",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLP",
+   "headline": "Sector Update: Consumer Stocks Advance in Afternoon Trading",
+   "source": "MT Newswires",
+   "published": "2026-12-23",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLP",
+   "headline": "Sector Update: Consumer Stocks Rise Late Afternoon",
+   "source": "MT Newswires",
+   "published": "2026-12-22",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLP",
+   "headline": "Target Stock Just Fell 4.6% With No News. Is the Big Run Over?",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-22",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLP",
+   "headline": "Sector Update: Consumer Stocks Edge Higher Pre-Bell Tuesday",
+   "source": "MT Newswires",
+   "published": "2026-12-22",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLP",
+   "headline": "XLP Fell Less In All Nine Big Market Falls",
+   "source": "Trefis",
+   "published": "2026-12-22",
+   "category": "macro/market",
+   "tone": "negative",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLP",
+   "headline": "Sector Update: Consumer Stocks Mixed Late Afternoon",
+   "source": "MT Newswires",
+   "published": "2026-12-21",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XOM",
+   "headline": "Halliburton Stock Is Up 7 Days in a Row and Still 29% Off Its High. Buy the Dip?",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XOM",
+   "headline": "Why ExxonMobil's Low Debt Matters in a Volatile Energy Market",
+   "source": "Zacks",
+   "published": "2026-12-24",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XOM",
+   "headline": "4 Integrated Energy Stocks Backed by Favorable Industry Trends",
+   "source": "Zacks",
+   "published": "2026-12-24",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XOM",
+   "headline": "Two Retirees Each Collect $6,000 a Month in Dividends. One Owes the IRS About $10,000 a Year. The Other Owes Nothing, Because Hers Come Out of a Roth",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XOM",
+   "headline": "Are You Overpaying For ExxonMobil Stock Versus Its Rivals?",
+   "source": "Trefis",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XOM",
+   "headline": "VIX Today: What Wall Street\u2019s Fear Gauge Is Telling Investors Today",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "negative",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XOM",
+   "headline": "We Told You to Sell Exxon. The Stock Kept Climbing. Buy, Sell or Hold Now?",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XOM",
+   "headline": "ExxonMobil Holdings Corporation (XOM) is Attracting Investor Attention: Here is What You Should Know",
+   "source": "Zacks",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XOM",
+   "headline": "How Investors Are Reacting To ExxonMobil Stock Papua LNG Approval",
+   "source": "Simply Wall St.",
+   "published": "2026-12-22",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XOM",
+   "headline": "Your 2026 RMD Is Due Dec. 31 and Missing It Costs 25%. These 2 ETFs Are Where the Money Goes After It Lands",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-22",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "CVX",
+   "headline": "Newell Brands or Chevron: The One Dividend Stock I\u2019d Hold for the Next 20 Years",
+   "source": "TIKR",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "CVX",
+   "headline": "Halliburton Stock Is Up 7 Days in a Row and Still 29% Off Its High. Buy the Dip?",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "CVX",
+   "headline": "Trump's Iran Decision Reveals Trouble for Energy Stocks",
+   "source": "GuruFocus.com",
+   "published": "2026-12-24",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "CVX",
+   "headline": "Does Energy ETF FENY Protect You When Stocks Fall?",
+   "source": "Trefis",
+   "published": "2026-12-24",
+   "category": "macro/market",
+   "tone": "negative",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "CVX",
+   "headline": "Why ExxonMobil's Low Debt Matters in a Volatile Energy Market",
+   "source": "Zacks",
+   "published": "2026-12-24",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "CVX",
+   "headline": "4 Integrated Energy Stocks Backed by Favorable Industry Trends",
+   "source": "Zacks",
+   "published": "2026-12-24",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "CVX",
+   "headline": "IBM on Track to Rejoin the Dogs of the Dow. Is Its Dividend Worth Buying For?",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-24",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "CVX",
+   "headline": "Beyond the Santa Rally: 4 Large-Cap Stocks for the Long Term",
+   "source": "Zacks",
+   "published": "2026-12-24",
+   "category": "macro/market",
+   "tone": "positive",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "CVX",
+   "headline": "Here is What to Know Beyond Why Chevron Corporation (CVX) is a Trending Stock",
+   "source": "Zacks",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "CVX",
+   "headline": "Chevron Is Up 39% in a Year. Mizuho Sees Another 26%",
+   "source": "TIKR",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "COP",
+   "headline": "Does Energy ETF FENY Protect You When Stocks Fall?",
+   "source": "Trefis",
+   "published": "2026-12-24",
+   "category": "macro/market",
+   "tone": "negative",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "COP",
+   "headline": "Crude Oil Prices Today: What\u2019s Driving WTI and What Investors Should Watch Next",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "COP",
+   "headline": "3 Oil Stocks Retail Investors Are Watching As Brent Prices Swing",
+   "source": "Simply Wall St.",
+   "published": "2026-12-24",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "COP",
+   "headline": "Are Middle East Supply Risks Altering The Investment Case For ConocoPhillips Stock?",
+   "source": "Simply Wall St.",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "COP",
+   "headline": "Are You Overpaying For ExxonMobil Stock Versus Its Rivals?",
+   "source": "Trefis",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "COP",
+   "headline": "EVs and Plug-In Hybrids Now Displace \u201cAbout 1.5 Million Barrels a Day,\u201d per Javier Blas. That\u2019s a Problem for Exxon",
+   "source": "TIKR",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "COP",
+   "headline": "Should You Buy Chevron Stock For Its Cash?",
+   "source": "Trefis",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "COP",
+   "headline": "High Oil Prices Persist: Will BP's Energy Business Gain?",
+   "source": "Zacks",
+   "published": "2026-12-22",
+   "category": "other",
+   "tone": "positive",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "COP",
+   "headline": "Plot Twist: Brent Jumped Over 6% on Mideast Shipping Attacks. Exxon\u2019s War Premium Isn\u2019t Gone After All",
+   "source": "TIKR",
+   "published": "2026-12-22",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "COP",
+   "headline": "Cenovus vs. ConocoPhillips: Which Energy Stock is the Better Buy?",
+   "source": "Zacks",
+   "published": "2026-12-21",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLE",
+   "headline": "Sector Update: Energy Stocks Rise Thursday Afternoon",
+   "source": "MT Newswires",
+   "published": "2026-12-24",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLE",
+   "headline": "Halliburton Stock Is Up 7 Days in a Row and Still 29% Off Its High. Buy the Dip?",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLE",
+   "headline": "Exchange-Traded Funds Higher as US Equities Rise Ahead of Holiday Weekend",
+   "source": "MT Newswires",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLE",
+   "headline": "Inflation Added $3,700 To A $100,000 Budget. Which Part Will Last?",
+   "source": "Trefis",
+   "published": "2026-12-24",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLE",
+   "headline": "Crude Oil Prices Today: What\u2019s Driving WTI and What Investors Should Watch Next",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLE",
+   "headline": "Sector Update: Energy Stocks Mostly Lower Pre-Bell Thursday",
+   "source": "MT Newswires",
+   "published": "2026-12-24",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLE",
+   "headline": "Sector Update: Energy Stocks Edge Higher Late Afternoon",
+   "source": "MT Newswires",
+   "published": "2026-12-23",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLE",
+   "headline": "Sector Update: Energy Stocks Edge Higher in Afternoon Trading",
+   "source": "MT Newswires",
+   "published": "2026-12-23",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLE",
+   "headline": "Sector Update: Energy",
+   "source": "MT Newswires",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLE",
+   "headline": "Exchange-Traded Funds Higher as US Equities Rise After Midday",
+   "source": "MT Newswires",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "CAT",
+   "headline": "The Zacks Analyst Blog Highlights Caterpillar, Komatsu and Deere & Co",
+   "source": "Zacks",
+   "published": "2026-12-24",
+   "category": "analyst",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "CAT",
+   "headline": "Last Shopping Day Before Christmas: 4 Dirt-Cheap Dividend Stocks Wall Street Is Quietly Buying",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-24",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "CAT",
+   "headline": "3 Stocks That Deserve a Spot on Wall Street\u2019s Nice List",
+   "source": "MarketBeat",
+   "published": "2026-12-24",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "CAT",
+   "headline": "Caterpillar Inc. (CAT) Is a Trending Stock: Facts to Know Before Betting on It",
+   "source": "Zacks",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "CAT",
+   "headline": "Caterpillar vs. Vertiv: Which Industrial Stock Is a Better Buy for 2027?",
+   "source": "Motley Fool",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "CAT",
+   "headline": "Is Too Much Of Your Money In Caterpillar Stock?",
+   "source": "Trefis",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "CAT",
+   "headline": "SpaceX Promises All 69 Mississippi Turbines \u201cWill Be Removed by July 2027.\u201d Grok\u2019s Compute Rides on a 1.2 GW Plant",
+   "source": "TIKR",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "CAT",
+   "headline": "Caterpillar Stock And 2 Industrial Equipment Picks For The US Investment Boom",
+   "source": "Simply Wall St.",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "CAT",
+   "headline": "Can Caterpillar's Construction Segment Drive Long-Term Growth?",
+   "source": "Zacks",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "positive",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "CAT",
+   "headline": "CAT vs DE: Caterpillar leads on value heading into 2027",
+   "source": "Investing.com",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "BA",
+   "headline": "Boeing Stock Is Down 26% in 2026 Despite Another Dreamliner Win",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "BA",
+   "headline": "Cathie Wood Sees Opportunity in Beaten-Down Air Taxi Stock",
+   "source": "GuruFocus.com",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "BA",
+   "headline": "Boeing Stock: What Could Still Go Wrong?",
+   "source": "Trefis",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "BA",
+   "headline": "Why Boeing's $7.7 Billion Profit Isn't Turning Into Cash",
+   "source": "Trefis",
+   "published": "2026-12-24",
+   "category": "earnings",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "BA",
+   "headline": "Prediction: Defense Stocks Like Lockheed Martin, RTX, and Boeing Are Set to Soar in 2027",
+   "source": "Motley Fool",
+   "published": "2026-12-24",
+   "category": "macro/market",
+   "tone": "positive",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "BA",
+   "headline": "Can CH-53K Sustainment Demand Support Lockheed Martin's Growth?",
+   "source": "Zacks",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "positive",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "BA",
+   "headline": "Archer Aviation Just Gained 12% in a Week, and Cathie Wood Keeps Buying. Time to Follow Her?",
+   "source": "TIKR",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "BA",
+   "headline": "Could Buying Archer Aviation Stock Under $3 Make You Rich by 2035?",
+   "source": "Motley Fool",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "BA",
+   "headline": "Trump Thanks Air India for Buying Boeing Dreamliners, Calls Plane Maker 'a Great American Company'",
+   "source": "Benzinga",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "BA",
+   "headline": "Does Ten Year Typhoon Support Deal Change The Bull Case For BAE Systems (LSE:BA.)?",
+   "source": "Simply Wall St.",
+   "published": "2026-12-23",
+   "category": "deal",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "GE",
+   "headline": "Boeing Stock Is Down 26% in 2026 Despite Another Dreamliner Win",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "GE",
+   "headline": "Has GE Aerospace Stock Changed What You Own?",
+   "source": "Trefis",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "GE",
+   "headline": "GE vs. TXT: Which Aerospace & Defense Player Holds More Potential?",
+   "source": "Zacks",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "GE",
+   "headline": "Are Aerospace Stocks Lagging  General Dynamics (GD) This Year?",
+   "source": "Zacks",
+   "published": "2026-12-24",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "GE",
+   "headline": "A $10 Billion Hedge Fund Has 49% of Its Stock Portfolio in GE Aerospace. It\u2019s Up 14% Since Sept. 30",
+   "source": "TIKR",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "GE",
+   "headline": "3 Aerospace-Defense Stocks Capitalizing on Growing Defense Spending",
+   "source": "Zacks",
+   "published": "2026-12-24",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "GE",
+   "headline": "GE Aerospace vs. SpaceX: Is the Space Industry's Biggest Growth Story Worth Its Sky-High Valuation?",
+   "source": "Motley Fool",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "positive",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "GE",
+   "headline": "Do You Really Understand GE Vernova Stock's Risk?",
+   "source": "Trefis",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "GE",
+   "headline": "Boeing\u2019s Dreamliner Gets $6.76 Billion Vote of Confidence From Taiwan\u2019s EVA Air",
+   "source": "Benzinga",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "GE",
+   "headline": "General Electric (GE) Stock Could Be 15% Overvalued As Ohio Engine Expansion Looms",
+   "source": "Simply Wall St.",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "HON",
+   "headline": "Solstice Advanced Materials' Earnings Call Results Are Out. Here's What Matters Most",
+   "source": "Motley Fool",
+   "published": "2026-12-24",
+   "category": "earnings",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "HON",
+   "headline": "Is GE Vernova Stock Cheap Enough Yet?",
+   "source": "Trefis",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "HON",
+   "headline": "Quantum Computing Stocks Sold Off. Are They Buys for 2027?",
+   "source": "Motley Fool",
+   "published": "2026-12-23",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "HON",
+   "headline": "Is Honeywell The Value Stock Your Portfolio Needs?",
+   "source": "Trefis",
+   "published": "2026-12-22",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "HON",
+   "headline": "IA Q4 Earnings Call Highlights Avionics Growth and Margin Outlook",
+   "source": "Zacks",
+   "published": "2026-12-21",
+   "category": "earnings",
+   "tone": "positive",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "HON",
+   "headline": "HON Gains From Robust Building Automation Segment: What's Ahead?",
+   "source": "Zacks",
+   "published": "2026-12-21",
+   "category": "other",
+   "tone": "positive",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "HON",
+   "headline": "Honeywell Shareholders From Five Years Ago Have Seen $1,000 Grow to Less Than $1,300, Even After a Gain of More Than 10% This Year",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-20",
+   "category": "other",
+   "tone": "positive",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "HON",
+   "headline": "Retirees With $400,000 in These Industrial Giants Collect a Paycheck Every Quarter. Here\u2019s How Much",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-20",
+   "category": "earnings",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "HON",
+   "headline": "Will Process Automation Growth Change Honeywell (HON) Stock Narrative",
+   "source": "Simply Wall St.",
+   "published": "2026-12-18",
+   "category": "other",
+   "tone": "positive",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "HON",
+   "headline": "Honeywell International (HON) Could Be 14% Below Fair Value On AI And Biomethane Moves",
+   "source": "Simply Wall St.",
+   "published": "2026-12-18",
+   "category": "product/AI",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "UPS",
+   "headline": "United Parcel Service (UPS) Exceeds Market Returns: Some Facts to Consider",
+   "source": "Zacks",
+   "published": "2026-12-24",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "UPS",
+   "headline": "Is UPS Stock a Better Buy Than a 1-Year Treasury for 2027?",
+   "source": "Motley Fool",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "UPS",
+   "headline": "Better Dividend Stock for Retirees: Starbucks vs. UPS",
+   "source": "TIKR",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "UPS",
+   "headline": "UPS (UPS) Stock Could Be Undervalued After Cash Flow Rebound",
+   "source": "Simply Wall St.",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "UPS",
+   "headline": "A $400,000 Portfolio in Americold Realty Trust, UPS and First Interstate BancSystem Pays $23,480 a Year in Dividends. Here\u2019s What Happens if One Cuts",
+   "source": "TIKR",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "negative",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "UPS",
+   "headline": "Boeing (BA) Stock Looks Undervalued After A 39% Three Year Fall",
+   "source": "Simply Wall St.",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "negative",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "UPS",
+   "headline": "Air Fleet Expansion Might Change The Case For Investing In UPS Stock",
+   "source": "Simply Wall St.",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "UPS",
+   "headline": "UPS and FedEx win additional Hong Kong air traffic rights",
+   "source": "FreightWaves",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "UPS",
+   "headline": "Is United Parcel Service (UPS) Fairly Valued Following Its Boeing And Automation Push?",
+   "source": "Simply Wall St.",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "UPS",
+   "headline": "A 65-Year-Old With $1,000,000 in Omega Healthcare, Edison International and UPS Collects $4,778 a Month in Dividends. How Safe Is Each Check?",
+   "source": "TIKR",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLI",
+   "headline": "Huntington Ingalls Stock: Is HII Outperforming the Industrial Sector?",
+   "source": "Barchart",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLI",
+   "headline": "XLI's Worst Fall Cost $62,300; The Market Took $55,200",
+   "source": "Trefis",
+   "published": "2026-12-18",
+   "category": "macro/market",
+   "tone": "negative",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLI",
+   "headline": "Your S&P 500 Fund Already Owns Every XLI Stock",
+   "source": "Trefis",
+   "published": "2026-12-17",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLI",
+   "headline": "Rollins Stock: Is ROL Underperforming the Industrial Sector?",
+   "source": "Barchart",
+   "published": "2026-12-16",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLI",
+   "headline": "Struggling Industrials ETF Sees Options Volume Spike",
+   "source": "Schaeffer's Investment Research",
+   "published": "2026-12-16",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLI",
+   "headline": "Dover Corporation Stock: Is DOV Underperforming the Industrial Sector?",
+   "source": "Barchart",
+   "published": "2026-12-15",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLI",
+   "headline": "Why General Electric Investors Could Look At ETFs Now",
+   "source": "Simply Wall St.",
+   "published": "2026-12-15",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLI",
+   "headline": "How Is Delta Air Lines' Stock Performance Compared to Other Industrial Stocks?",
+   "source": "Barchart",
+   "published": "2026-12-13",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLI",
+   "headline": "3 ETFs For Caterpillar As The Construction Boom Takes Shape",
+   "source": "Simply Wall St.",
+   "published": "2026-12-10",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLI",
+   "headline": "Which equity sectors look best positioned to lead the market in 2027?",
+   "source": "Investing.com",
+   "published": "2026-12-09",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "NEE",
+   "headline": "NextEra Energy (NEE) Will Keep 30% Of XPLR Infrastructure After $1.04 Billion Deal",
+   "source": "Simply Wall St.",
+   "published": "2026-12-24",
+   "category": "deal",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "NEE",
+   "headline": "Top Stock Reports for NextEra Energy, Union Pacific & Lockheed Martin",
+   "source": "Zacks",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "NEE",
+   "headline": "XPLR Infrastructure Soars 97% on All-Cash $11-a-Unit Ares Buyout",
+   "source": "TIKR",
+   "published": "2026-12-24",
+   "category": "deal",
+   "tone": "positive",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "NEE",
+   "headline": "Why XPLR Infrastructure Stock Nearly Doubled Today",
+   "source": "Motley Fool",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "NEE",
+   "headline": "XIFR Stock Nearly Doubles In Value On Ares\u2019 Acquisition Deal \u2014 Retail Calls Offer A \u2018Steal\u2019",
+   "source": "Stocktwits",
+   "published": "2026-12-24",
+   "category": "deal",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "NEE",
+   "headline": "XPLR Infrastructure shares surge 97% on $11-a-share take-private deal",
+   "source": "Proactive",
+   "published": "2026-12-24",
+   "category": "deal",
+   "tone": "positive",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "NEE",
+   "headline": "XPLR Infrastructure stock soars on Ares acquisition deal at $11 per unit",
+   "source": "Investing.com",
+   "published": "2026-12-24",
+   "category": "deal",
+   "tone": "positive",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "NEE",
+   "headline": "NextEra Energy and Xcel Energy Both Yield 3% but One Has Grown Its Dividend Nearly Twice as Fast",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "NEE",
+   "headline": "My 3 Favorite Utility Stocks to Buy for 2027",
+   "source": "Motley Fool",
+   "published": "2026-12-22",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "NEE",
+   "headline": "How Many Shares of Public Service Enterprise, AEP or NextEra Energy Pay $1,000 a Month in Dividends?",
+   "source": "TIKR",
+   "published": "2026-12-22",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "DUK",
+   "headline": "Duke Energy (DUK) Laps the Stock Market: Here's Why",
+   "source": "Zacks",
+   "published": "2026-12-24",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "DUK",
+   "headline": "How Many Shares of Southern Company, WEC Energy or Duke Energy Pay $1,000 a Month in Dividends?",
+   "source": "TIKR",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "DUK",
+   "headline": "How Many Shares of Ameren, Duke Energy or Public Service Enterprise Pay $1,000 a Month in Dividends?",
+   "source": "TIKR",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "DUK",
+   "headline": "Here\u2019s How Much Ford Stock You\u2019d Need to Own to Collect $1,000 a Month in Passive Income",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "DUK",
+   "headline": "How Will Fortis' C$32.2B Capital Plan Reshape Its Utility Growth Path?",
+   "source": "Zacks",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "positive",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "DUK",
+   "headline": "Is Fortis Worth Buying for Dividend Growth at a Premium Valuation?",
+   "source": "Zacks",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "positive",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "DUK",
+   "headline": "Fortis Gains 10.8% in 3 Months: Can the Utility Stock Rise Further?",
+   "source": "Zacks",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "positive",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "DUK",
+   "headline": "Renewable Energy & Storage Stocks to Buy Ahead of a Record '27 AI-Driven Surge",
+   "source": "Zacks",
+   "published": "2026-12-23",
+   "category": "product/AI",
+   "tone": "positive",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "DUK",
+   "headline": "That 10% Distribution Might Be Partly Your Own Money Coming Back. What a $400,000 Income Portfolio Should Look Like Instead",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-22",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "DUK",
+   "headline": "Southern (SO) Has Investors Looking Closer, What Is Drawing The Attention?",
+   "source": "Simply Wall St.",
+   "published": "2026-12-22",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLU",
+   "headline": "Evergy Stock: Is EVRG Outperforming the Utility Sector?",
+   "source": "Barchart",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLU",
+   "headline": "XLU Sits 10% Below Its February High",
+   "source": "Trefis",
+   "published": "2026-12-22",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLU",
+   "headline": "A Services Economy Didn't Spare The S&P 500",
+   "source": "Trefis",
+   "published": "2026-12-21",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLU",
+   "headline": "Vistra Jumped Nearly 7% on a 20-Year Amazon Nuclear Deal. The Stock Makes Up About 3% of the Utilities ETF XLU",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-21",
+   "category": "deal",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLU",
+   "headline": "Atmos Energy Stock: Is ATO Underperforming the Utilities Sector?",
+   "source": "Barchart",
+   "published": "2026-12-18",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLU",
+   "headline": "XLU Fell Less In 7 Of 9 Market Falls",
+   "source": "Trefis",
+   "published": "2026-12-18",
+   "category": "macro/market",
+   "tone": "negative",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLU",
+   "headline": "Grandma\u2019s \u201cSafe\u201d Utility Stocks Became AI Rocket Ships. Now They\u2019re Falling Like Them, Too",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-17",
+   "category": "product/AI",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLU",
+   "headline": "Eversource Energy Stock: Is ES Outperforming the Utilities Sector?",
+   "source": "Barchart",
+   "published": "2026-12-17",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLU",
+   "headline": "How Is FirstEnergy's Stock Performance Compared to Other Utilities Stocks?",
+   "source": "Barchart",
+   "published": "2026-12-16",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLU",
+   "headline": "DTE Energy Stock: Is DTE Outperforming the Utilities Sector?",
+   "source": "Barchart",
+   "published": "2026-12-16",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "PLD",
+   "headline": "Prologis (PLD) Beats Stock Market Upswing: What Investors Need to Know",
+   "source": "Zacks",
+   "published": "2026-12-24",
+   "category": "macro/market",
+   "tone": "positive",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "PLD",
+   "headline": "Prologis (PLD), Why Is Fresh Attention Building Around It Today?",
+   "source": "Simply Wall St.",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "PLD",
+   "headline": "The Industry Giants Caught In Crosshairs Of Loudoun's Data Center Pause",
+   "source": "Bisnow",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "PLD",
+   "headline": "Tower and Industrial REITs That Lagged in 2026: Are the Dividends Still Safe?",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "PLD",
+   "headline": "Prologis dominates SoFla industrial sales of 2026 with $352M acquisition",
+   "source": "The Real Deal",
+   "published": "2026-12-23",
+   "category": "deal",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "PLD",
+   "headline": "How to Build $1,250 a Month in Dividend Income With 3 Real Estate Stocks, Including a Casino Landlord",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-22",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "PLD",
+   "headline": "The Zacks Analyst Blog Highlights Prologis, STAG Industrial and Americold Realty Trust",
+   "source": "Zacks",
+   "published": "2026-12-22",
+   "category": "analyst",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "PLD",
+   "headline": "3 Industrial REITs for 2027 as Tariffs Drive US Supply-Chain Shifts",
+   "source": "Zacks",
+   "published": "2026-12-21",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "PLD",
+   "headline": "How Many Shares of Rexford Industrial Realty, Prologis or Public Storage Pay $1,000 a Month in Dividends?",
+   "source": "TIKR",
+   "published": "2026-12-19",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "PLD",
+   "headline": "UK dealmaking at highest since 2021 on multibillion-dollar foreign takeovers",
+   "source": "Reuters",
+   "published": "2026-12-18",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "AMT",
+   "headline": "Crown Castle Just Gained 11% in a Month. What Will It Take to Hit $95?",
+   "source": "TIKR",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "AMT",
+   "headline": "Top Analyst Reports for Thermo Fisher, Linde & GE Vernova",
+   "source": "Zacks",
+   "published": "2026-12-17",
+   "category": "analyst",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "AMT",
+   "headline": "5 Unstoppable AI and Chip Stocks with Massive Upside According to Goldman Sachs",
+   "source": "Insider Monkey",
+   "published": "2026-12-17",
+   "category": "product/AI",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "AMT",
+   "headline": "XLRE Holds $121,000 Of Welltower In Each $1 Million",
+   "source": "Trefis",
+   "published": "2026-12-17",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "AMT",
+   "headline": "How a Roth IRA Could Protect Thousands in Annual Dividends From These 2 Tower REITs",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-15",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "AMT",
+   "headline": "American Tower Believes SpaceX and AI Will Create Opportunities for Its Business. What This Means for AMT Stock.",
+   "source": "Barchart",
+   "published": "2026-12-13",
+   "category": "product/AI",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "AMT",
+   "headline": "American Tower (AMT) Stock May Be 38% Undervalued On Chair Change##",
+   "source": "Simply Wall St.",
+   "published": "2026-12-12",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "AMT",
+   "headline": "American Tower (AMT) Could Be 17% Undervalued After Chair Change And Dividend Reaffirmed",
+   "source": "Simply Wall St.",
+   "published": "2026-12-12",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "AMT",
+   "headline": "Does Dividend Affirmation Change The Bull Case For American Tower (AMT)?",
+   "source": "Simply Wall St.",
+   "published": "2026-12-12",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "AMT",
+   "headline": "Applied Materials Stocks Fall 8.92% as Export-Control Risk Returns to Toolmakers",
+   "source": "GuruFocus.com",
+   "published": "2026-12-11",
+   "category": "legal/regulatory",
+   "tone": "negative",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLRE",
+   "headline": "Sector Update: Financial Stocks Rise in Afternoon Trading",
+   "source": "MT Newswires",
+   "published": "2026-12-24",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLRE",
+   "headline": "Sector Update: Financial Stocks Advance Late Afternoon",
+   "source": "MT Newswires",
+   "published": "2026-12-23",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLRE",
+   "headline": "Sector Update: Financial Stocks Higher Wednesday Afternoon",
+   "source": "MT Newswires",
+   "published": "2026-12-23",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLRE",
+   "headline": "Sector Update: Financial Stocks Higher Late Afternoon",
+   "source": "MT Newswires",
+   "published": "2026-12-22",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLRE",
+   "headline": "Sector Update: Financial Stocks Rise Tuesday Afternoon",
+   "source": "MT Newswires",
+   "published": "2026-12-22",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLRE",
+   "headline": "XLRE Yields About 3.3%; Treasuries Pay About 5%",
+   "source": "Trefis",
+   "published": "2026-12-22",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLRE",
+   "headline": "Essex Property Trust Stock: Is ESS Underperforming the Real Estate Sector?",
+   "source": "Barchart",
+   "published": "2026-12-22",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLRE",
+   "headline": "A Services Economy Didn't Spare The S&P 500",
+   "source": "Trefis",
+   "published": "2026-12-21",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "XLRE",
+   "headline": "Sector Update: Financial Stocks Advance Monday Afternoon",
+   "source": "MT Newswires",
+   "published": "2026-12-21",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "LIN",
+   "headline": "Citi names top North American chemical stock picks for 2027",
+   "source": "Investing.com",
+   "published": "2026-12-22",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "LIN",
+   "headline": "XLB: No Five-Year Win Over The Market Since 2009",
+   "source": "Trefis",
+   "published": "2026-12-21",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "LIN",
+   "headline": "Air Products and Linde Have Paid Dividends for Decades. Here\u2019s How Much Retirees Need to Collect $833 a Month",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-19",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "LIN",
+   "headline": "Top Analyst Reports for Thermo Fisher, Linde & GE Vernova",
+   "source": "Zacks",
+   "published": "2026-12-17",
+   "category": "analyst",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "LIN",
+   "headline": "15 Times XLB Fell This Far. A Year Later: 8 Up, 7 Down",
+   "source": "Trefis",
+   "published": "2026-12-17",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "LIN",
+   "headline": "Linde (LIN) Hydrogen Backlog Reaches $11 Billion As Contracted Demand Takes Center Stage",
+   "source": "Simply Wall St.",
+   "published": "2026-12-14",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "LIN",
+   "headline": "Is Linde (LIN) Fairly Valued On Its New \u20ac648.7 Million Debt Raise?",
+   "source": "Simply Wall St.",
+   "published": "2026-12-14",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "LIN",
+   "headline": "Ecolab Has Paid Dividends for 90 Straight Years. These 3 Stocks Keep Raising Their Payouts",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-11",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "LIN",
+   "headline": "Did Linde's Sales Really Earn Its Stock's Rise?",
+   "source": "Trefis",
+   "published": "2026-12-11",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "LIN",
+   "headline": "Linde plc (LIN) Capitalizing on a Supply Chain Trick That Nobody is Talking About",
+   "source": "Insider Monkey",
+   "published": "2026-12-09",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "FCX",
+   "headline": "Is Southern Copper Stock Paying You Enough For The Swings?",
+   "source": "Trefis",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "FCX",
+   "headline": "Is Freeport-McMoRan Stock Increasing Your Market Risk?",
+   "source": "Trefis",
+   "published": "2026-12-23",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "FCX",
+   "headline": "3 Copper Stocks With Pricing Power as Supply Risks Hit the Market",
+   "source": "Simply Wall St.",
+   "published": "2026-12-23",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "FCX",
+   "headline": "Freeport-McMoRan (FCX) Falls More Steeply Than Broader Market: What Investors Need to Know",
+   "source": "Zacks",
+   "published": "2026-12-22",
+   "category": "macro/market",
+   "tone": "negative",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "FCX",
+   "headline": "Mining stocks outlook for 2027: Kinross Gold leads on valuation",
+   "source": "Investing.com",
+   "published": "2026-12-21",
+   "category": "earnings",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "FCX",
+   "headline": "Street Calls of the Week",
+   "source": "Investing.com",
+   "published": "2026-12-20",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "FCX",
+   "headline": "FCX vs. SCCO: Which Copper Mining Giant Is a Better Pick Now?",
+   "source": "Zacks",
+   "published": "2026-12-17",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "FCX",
+   "headline": "Freeport-McMoRan (FCX) Sees a More Significant Dip Than Broader Market: Some Facts to Know",
+   "source": "Zacks",
+   "published": "2026-12-15",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "FCX",
+   "headline": "Copper Just Had Its Worst Month Since 2011. Is Freeport-McMoRan (FCX) a Bargain?",
+   "source": "Insider Monkey",
+   "published": "2026-12-15",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "FCX",
+   "headline": "Morgan Stanley Sees Up to 44% Upside in 2 Metals Stocks",
+   "source": "GuruFocus.com",
+   "published": "2026-12-15",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "NEM",
+   "headline": "Gold Stocks Investors Are Screening As Newmont And Barrick Track Bullion Demand",
+   "source": "Simply Wall St.",
+   "published": "2026-12-24",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "NEM",
+   "headline": "Can a Gold Mining Stock Pay a Retiree\u2019s Bills?",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "NEM",
+   "headline": "Is Southern Copper Stock Paying You Enough For The Swings?",
+   "source": "Trefis",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "NEM",
+   "headline": "Is It Worth Investing in Newmont (NEM) Based on Wall Street's Bullish Views?",
+   "source": "Zacks",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "NEM",
+   "headline": "Is Newmont Stock Cheap Or Are Its Profits Peaking?",
+   "source": "Trefis",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "NEM",
+   "headline": "Here\u2019s What Lifted Newmont (NEM) in Q3",
+   "source": "Insider Monkey",
+   "published": "2026-12-22",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "NEM",
+   "headline": "Newmont vs. Agnico Eagle: Which Gold Mining Stock is Shining Brighter?",
+   "source": "Zacks",
+   "published": "2026-12-22",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "NEM",
+   "headline": "Newmont Corporation (NEM) is Attracting Investor Attention: Here is What You Should Know",
+   "source": "Zacks",
+   "published": "2026-12-22",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "NEM",
+   "headline": "Mining stocks outlook for 2027: Kinross Gold leads on valuation",
+   "source": "Investing.com",
+   "published": "2026-12-21",
+   "category": "earnings",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "NEM",
+   "headline": "XLB: No Five-Year Win Over The Market Since 2009",
+   "source": "Trefis",
+   "published": "2026-12-21",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "DIS",
+   "headline": "Avengers: Doomsday Opened to $977 Million, and Disney Gets Paid Long After the Credits Roll",
+   "source": "Motley Fool",
+   "published": "2026-12-25",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "DIS",
+   "headline": "Disney Stock Hits Its Highest Since 2022 as 3 Firms Raise Their Targets",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "DIS",
+   "headline": "What Can Make Netflix Stock A Buy?",
+   "source": "Trefis",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "DIS",
+   "headline": "Disney Just Raised Its Dividend 33% but Comcast Still Offers Retirees a Bigger Yield",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "DIS",
+   "headline": "Disney Is Up 20% in a Year. Needham Sees Another 19%",
+   "source": "TIKR",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "DIS",
+   "headline": "What Is The Biggest Threat To DIS Stock?",
+   "source": "Trefis",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "DIS",
+   "headline": "Netflix Has a New Monetization Opportunity That Could Reshape Its Long-Term Valuation",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "DIS",
+   "headline": "Disney World\u2019s $499 perk sends loud message on consumers",
+   "source": "TheStreet",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "DIS",
+   "headline": "Stocks Rise as Consumer Spending Offsets Hot Inflation; Super Micro, Disney Gain and Hub Group Sinks",
+   "source": "InvestorsHub",
+   "published": "2026-12-23",
+   "category": "macro/market",
+   "tone": "positive",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "DIS",
+   "headline": "DIS Stock Surges To Over Four-Year Highs: Why These Three Analysts Have Hiked Price Targets On Disney",
+   "source": "Stocktwits",
+   "published": "2026-12-23",
+   "category": "analyst",
+   "tone": "positive",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "T",
+   "headline": "Starlink\u2019s Next-Gen Phone Satellites Promise \u201c100x the Data Density.\u201d That\u2019s a Big Problem for AST SpaceMobile",
+   "source": "TIKR",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "T",
+   "headline": "Starlink Mobile V2 Promises SoftBank Users \u201cNative Calls, High-Speed Apps, Streaming.\u201d Will Verizon and AT&T Have to Sign Up Too?",
+   "source": "TIKR",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "T",
+   "headline": "Is T-Mobile Stock's 10% Cash Yield A Value Signal Or A Warning?",
+   "source": "Trefis",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "T",
+   "headline": "What Is AT&T Stock's Biggest Opportunity Now?",
+   "source": "Trefis",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "T",
+   "headline": "Want $2,000 a Month In Passive Income? Here\u2019s How Much AT&T Stock It Takes",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "T",
+   "headline": "Could You Have Seen Charter Stock's Run Coming?",
+   "source": "Trefis",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "T",
+   "headline": "Investors Heavily Search AT&T Inc. (T): Here is What You Need to Know",
+   "source": "Zacks",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "T",
+   "headline": "Is Most-Watched Stock Tutor Perini Corporation (TPC) Worth Betting on Now?",
+   "source": "Zacks",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "T",
+   "headline": "Corning Rides on AI Infrastructure Strength: Will it Sustain?",
+   "source": "Zacks",
+   "published": "2026-12-24",
+   "category": "product/AI",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "T",
+   "headline": "What Is Going On With AST SpaceMobile Stock Now?",
+   "source": "Trefis",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "VZ",
+   "headline": "Verizon Has Rarely Had a Year This Good. History Says What Its Stock Tends to Do Next.",
+   "source": "Motley Fool",
+   "published": "2026-12-25",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "VZ",
+   "headline": "A 67-Year-Old With $350,000 in T. Rowe Price, Verizon and Realty Income Collects $1,596 a Month in Dividends. How Safe Is Each Check?",
+   "source": "TIKR",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "VZ",
+   "headline": "Starlink\u2019s Next-Gen Phone Satellites Promise \u201c100x the Data Density.\u201d That\u2019s a Big Problem for AST SpaceMobile",
+   "source": "TIKR",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "VZ",
+   "headline": "Is It Too Late To Buy Verizon Stock?",
+   "source": "Trefis",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "VZ",
+   "headline": "Does Invesco's SPHD ETF Really Protect A Stock Portfolio?",
+   "source": "Trefis",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "VZ",
+   "headline": "Starlink Mobile V2 Promises SoftBank Users \u201cNative Calls, High-Speed Apps, Streaming.\u201d Will Verizon and AT&T Have to Sign Up Too?",
+   "source": "TIKR",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "VZ",
+   "headline": "Is T-Mobile Stock's 10% Cash Yield A Value Signal Or A Warning?",
+   "source": "Trefis",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "VZ",
+   "headline": "What Is AT&T Stock's Biggest Opportunity Now?",
+   "source": "Trefis",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "VZ",
+   "headline": "I\u2019m 71 And I\u2019m Buying A Lot Of Nvidia",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "VZ",
+   "headline": "Want $2,000 a Month In Passive Income? Here\u2019s How Much AT&T Stock It Takes",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "TLT",
+   "headline": "Cliff Cornell and the Truth About Zoomer Wealth",
+   "source": "etf.com",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "TLT",
+   "headline": "Trump Says the Fed\u2019s Rate Hikes Are a Bigger Problem Than China",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-24",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "TLT",
+   "headline": "Earned Interest: Gen Z Knows What Its Time Is Worth",
+   "source": "etf.com",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "TLT",
+   "headline": "Prediction: 1 of the Worst Investments of the Past 5 Years Could Be 1 of the Best in 2027.",
+   "source": "Motley Fool",
+   "published": "2026-12-20",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "TLT",
+   "headline": "ETF Zoo: DOOM, Diamond Hands, and Year-End Reality Check",
+   "source": "etf.com",
+   "published": "2026-12-18",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "TLT",
+   "headline": "Buying EDV For Income? One Drop Cost Two Years",
+   "source": "Trefis",
+   "published": "2026-12-18",
+   "category": "other",
+   "tone": "negative",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "TLT",
+   "headline": "Recession Followed 5 Times: S&P 500 After Global Hikes",
+   "source": "Trefis",
+   "published": "2026-12-18",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "TLT",
+   "headline": "Trump Vs. Warsh: SPY Owners' Real Risk Is Inflation",
+   "source": "Trefis",
+   "published": "2026-12-18",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "TLT",
+   "headline": "Coinbase Puts S&P 500, Gold and Bitcoin ETF Exposure on Base With Tokens Tied to 11 iShares ETFs",
+   "source": "Unchained",
+   "published": "2026-12-17",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "TLT",
+   "headline": "Jobless Claims Went From 208,000 To 6.1 Million In 4 Weeks. What Would A Bioterror Attack Do?",
+   "source": "Trefis",
+   "published": "2026-12-16",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "AGG",
+   "headline": "Cliff Cornell and the Truth About Zoomer Wealth",
+   "source": "etf.com",
+   "published": "2026-12-24",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "AGG",
+   "headline": "3 ETFs That Have Paid Retirees Monthly Since Before the iPhone",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "AGG",
+   "headline": "Earned Interest: Gen Z Knows What Its Time Is Worth",
+   "source": "etf.com",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "AGG",
+   "headline": "The S&P 500 Rose 1% Three Days Straight",
+   "source": "Trefis",
+   "published": "2026-12-21",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "AGG",
+   "headline": "Santa Skipped The S&P 500 Three Years Running",
+   "source": "Trefis",
+   "published": "2026-12-21",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "AGG",
+   "headline": "ETF Zoo: DOOM, Diamond Hands, and Year-End Reality Check",
+   "source": "etf.com",
+   "published": "2026-12-18",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "AGG",
+   "headline": "What Even Is Normal In Markets Anymore?",
+   "source": "etf.com",
+   "published": "2026-12-16",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "AGG",
+   "headline": "He Pulls His $900,000 401(k) Out of Stocks to Dodge the AI Bubble. Fund Managers Now Fear the Next Credit Crisis Starts in the AI Bonds His Safe Fund Owns",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-15",
+   "category": "product/AI",
+   "tone": "negative",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "AGG",
+   "headline": "The Agg Is Not Enough: The Active ETF Playbook for Bonds",
+   "source": "etf.com",
+   "published": "2026-12-09",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "AGG",
+   "headline": "Is Now A Good Time To Buy AGG?",
+   "source": "Trefis",
+   "published": "2026-12-08",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "GLD",
+   "headline": "A 62-Year-Old Retiree Lost $80,565 on $500,000 in Stocks and Bonds in 2022. The Same Retiree With 10% in Gold Lost $7,670 Less, and His Gold Has Nearly Doubled Since",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-24",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "GLD",
+   "headline": "Beyond Fed Rate Hikes: Why Gold ETFs Are Still Worth Buying",
+   "source": "Zacks",
+   "published": "2026-12-24",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "GLD",
+   "headline": "Her Mother Bought 20 Gold Coins for About $14,250 as Stocks Crashed in 2008 and Hid Them in the Freezer. Her 67-Year-Old Daughter Found Them Worth About $73,000, and the Gain From Her Lifetime Will Never Be Taxed",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-24",
+   "category": "macro/market",
+   "tone": "positive",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "GLD",
+   "headline": "Robert Kiyosaki Told CNN in February 2009 to Look at \u2018Buying Gold if You Have a Lot of Money.\u2019 $100,000 in Gold the Next Day Grew to About $370,600",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "GLD",
+   "headline": "Gold Investors Face an Unexpected Inflation Twist",
+   "source": "GuruFocus.com",
+   "published": "2026-12-23",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "GLD",
+   "headline": "His Late Mother Paid About $7,679 for 30 Gold Krugerrands in 2001. Her 61-Year-Old Son Found Them in Her Sewing Box Worth $109,730, and the Gain From Her Lifetime Will Never Be Taxed",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-23",
+   "category": "other",
+   "tone": "positive",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "GLD",
+   "headline": "She Bought $100,000 of Agnico Eagle Gold Stock in 2016 at Age 60. Now 70, the Shares Are Worth About $620,900 and Her Dividend Checks Are Five Times Bigger",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-22",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "GLD",
+   "headline": "Gold ETF or Gold IRA? A $100,000 Side-by-Side for a 63-Year-Old",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-22",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "GLD",
+   "headline": "Gold Prices Today: What Investors Need to Know About Gold\u2019s Latest Move",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-22",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "GLD",
+   "headline": "GLD Is About 33% Below Its High; T-Bills Gained",
+   "source": "Trefis",
+   "published": "2026-12-22",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "EFA",
+   "headline": "VXUS Looks Cheap, But Lost All 132 Five-Year Races",
+   "source": "Trefis",
+   "published": "2026-12-17",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "EFA",
+   "headline": "Currency, Not the Stocks, Left EFA Holders $118,770 Behind Its Hedged Twin on $300,000 Over Five Years",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-07",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "EFA",
+   "headline": "This International ETF Has Been Around Since 2007, and It Has Beaten EFA Over 10 Years",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-06",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "EFA",
+   "headline": "6 dividend stocks for investors who want to cut their exposure to the S&P 500",
+   "source": "MarketWatch",
+   "published": "2026-11-02",
+   "category": "macro/market",
+   "tone": "negative",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "EFA",
+   "headline": "Vanguard\u2019s VTIAX Is the Fund Everyone Loves to Hate, and That Might Be the Whole Point",
+   "source": "24/7 Wall St.",
+   "published": "2026-08-13",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "EFA",
+   "headline": "The Hidden Cost of International ETFs: How Much Currency Risk Actually Ate Into Returns Over the Last Decade",
+   "source": "Motley Fool",
+   "published": "2026-08-09",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "EFA",
+   "headline": "Institutional Investors Favor EFA Over VEA or SPDW. Should You?",
+   "source": "24/7 Wall St.",
+   "published": "2026-07-31",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "EFA",
+   "headline": "Forget EFA. iShares\u2019 Own Replacement Charges 78% Less for the Same Developed Markets",
+   "source": "24/7 Wall St.",
+   "published": "2026-07-29",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "EFA",
+   "headline": "The Anti-Nvidia ETF: Why Contrarians Are Buying the Stocks Nobody Wants",
+   "source": "24/7 Wall St.",
+   "published": "2026-07-24",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "EFA",
+   "headline": "VEA Is Crushing SPY This Year, but the Decade-Long Scorecard Tells a Different Story",
+   "source": "24/7 Wall St.",
+   "published": "2026-07-21",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "EEM",
+   "headline": "3 ETFs For Owning Samsung As Chip Rules Reshape Risk",
+   "source": "Simply Wall St.",
+   "published": "2026-12-22",
+   "category": "product/AI",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "EEM",
+   "headline": "5 International ETFs That Beat the U.S. Market in 2026",
+   "source": "Zacks",
+   "published": "2026-12-21",
+   "category": "macro/market",
+   "tone": "positive",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "EEM",
+   "headline": "2 Beaten-Down ETFs That Could Make a Comeback in 2027",
+   "source": "MarketBeat",
+   "published": "2026-12-20",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "EEM",
+   "headline": "Which emerging markets offer the best risk-reward for 2027?",
+   "source": "Investing.com",
+   "published": "2026-12-17",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "EEM",
+   "headline": "Dollar Jumps Give Foreign Stocks Close To Even Odds",
+   "source": "Trefis",
+   "published": "2026-12-04",
+   "category": "macro/market",
+   "tone": "positive",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "EEM",
+   "headline": "EEM Now Moves Like A Chip Fund",
+   "source": "Trefis",
+   "published": "2026-11-23",
+   "category": "product/AI",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "EEM",
+   "headline": "Emerging Markets at Crisis-Era Valuations\u2014Are These 5 Investments Worth the Risk?",
+   "source": "MarketBeat",
+   "published": "2026-11-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "EEM",
+   "headline": "JPMorgan sees potential sharp rebound in Asian equities after positioning unwind",
+   "source": "Investing.com",
+   "published": "2026-11-23",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "EEM",
+   "headline": "Which ETFs Give You SK hynix While Softening Its Stock Specific Risks?",
+   "source": "Simply Wall St.",
+   "published": "2026-11-19",
+   "category": "other",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  },
+  {
+   "ticker": "EEM",
+   "headline": "These 5 International ETFs Add Stocks From Outside the U.S.",
+   "source": "Motley Fool",
+   "published": "2026-11-15",
+   "category": "macro/market",
+   "tone": "neutral",
+   "seen_on": "2026-12-24"
+  }
+ ],
+ "newsStats": {
+  "headlines": 120,
+  "measured": 4,
+  "min_n": 10,
+  "by_category": {
+   "macro/market": {
+    "n": 1,
+    "avg_abnormal_pct": 0.16,
+    "pct_up": 100,
+    "enough_data": false
+   },
+   "other": {
+    "n": 3,
+    "avg_abnormal_pct": 0.14,
+    "pct_up": 100,
+    "enough_data": false
+   }
+  },
+  "by_tone": {
+   "positive": {
+    "n": 1,
+    "avg_abnormal_pct": 0.09,
+    "pct_up": 100,
+    "enough_data": false
+   },
+   "neutral": {
+    "n": 3,
+    "avg_abnormal_pct": 0.16,
+    "pct_up": 100,
+    "enough_data": false
+   }
+  }
+ }
+}
