@@ -4,8 +4,8 @@ Paper trading bot. Run once per day after the US market closes.
   python paper_bot.py            # normal daily run
   python paper_bot.py --status   # print account summary
 
-Phase 1 (days 1-30): collects daily data, scores every ticker on the watchlist (edit WATCHLIST below to add more), logs what it saw. No trades.
-Phase 2 (days 31-60): paper trades a $20,000 account using the same rules.
+Phase 1 (trading days 1-30): collects daily data, scores every ticker on the watchlist (edit WATCHLIST below to add more), logs what it saw. No trades.
+Phase 2 (trading days 31-60): paper trades a $20,000 account using the same rules.
 Each run also saves Yahoo Finance headlines, tags them, and measures how stocks moved after them.
 Everything is saved in ./bot_data. After each run it writes tracker_import.json,
 which you can load into the Trading bot lab page (Journal tab > Import bot log).
@@ -62,6 +62,15 @@ MAX_POSITION_PCT = 0.25    # no single position above 25% of account
 MAX_OPEN = 6
 ATR_STOP_MULT, REWARD_RISK = 2.0, 1.5
 MAX_HOLD_DAYS = 15
+
+# Days are counted as TRADING days: weekdays that are not US market holidays.
+MARKET_HOLIDAYS = {"2026-12-25","2027-01-01","2027-01-18","2027-02-15","2027-03-26"}
+def trading_day(start, end):
+    d, n = start, 0
+    while d <= end:
+        if d.weekday() < 5 and d.isoformat() not in MARKET_HOLIDAYS: n += 1
+        d += dt.timedelta(days=1)
+    return n
 
 DIR = Path("bot_data"); DIR.mkdir(exist_ok=True)
 STATE_FILE, LOG_FILE, OUT_FILE = DIR/"state.json", DIR/"data_log.csv", Path("tracker_import.json")
@@ -249,8 +258,6 @@ def add_tickers(s, frames, new, bar_date):
 # ---------- daily run ----------
 def run():
     s = load_state()
-    start = dt.date.fromisoformat(s["start"]); day = (dt.date.today() - start).days + 1
-    phase = "collect" if day <= DATA_DAYS else "trade" if day <= DATA_DAYS + TRADE_DAYS else "done"
 
     frames = {}
     for t in WATCHLIST:
@@ -259,6 +266,8 @@ def run():
     if MARKET_TICKER not in frames: sys.exit("Could not load market data. Check your internet connection.")
 
     bar_date = str(frames[MARKET_TICKER].index[-1].date())
+    start = dt.date.fromisoformat(s["start"]); day = trading_day(start, dt.date.fromisoformat(bar_date))
+    phase = "collect" if day <= DATA_DAYS else "trade" if day <= DATA_DAYS + TRADE_DAYS else "done"
     if s["last_bar"] == bar_date:
         known = s.get("tickers", ORIGINAL_12)
         new = [t for t in frames if t not in known]

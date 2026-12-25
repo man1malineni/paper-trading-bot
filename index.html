@@ -242,7 +242,7 @@ const GROUPS = [
 const CHECKS = ["Pulling daily price data for my watchlist","Bot reads charts and labels patterns","Written rules for entries and exits","Paper trading account connected","Daily review of what the bot got right and wrong"];
 const START_BAL = 20000;
 const SIGNALS = ["Trend direction","Breakout","Support / resistance","Moving average cross","RSI","Volume spike","News catalyst","Earnings","Market (S&P) direction"];
-let S = {start:"2026-12-20",checks:[],trades:[],notes:[],dataLog:[],newsLog:[],newsStats:null};
+let S = {start:"2026-12-24",checks:[],trades:[],notes:[],dataLog:[],newsLog:[],newsStats:null};
 let selected = null; const cache = {}; const open = new Set();
 const $ = id => document.getElementById(id);
 const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -303,11 +303,19 @@ function showInfo(t,info){
 }
 
 /* timeline */
+const MARKET_HOLIDAYS=new Set(["2026-12-25","2027-01-01","2027-01-18","2027-02-15","2027-03-26"]);
+function tradingDay(start,end){          // counts weekdays that are not US market holidays, start and end included
+  if(!start) return 0;
+  let d=new Date(start+"T12:00:00"), e=new Date(end+"T12:00:00"), n=0;
+  while(d<=e){ const w=d.getDay(), k=d.toISOString().slice(0,10); if(w!==0&&w!==6&&!MARKET_HOLIDAYS.has(k)) n++; d.setDate(d.getDate()+1); }
+  return n;
+}
 function renderTimeline(){
-  let day=0; if(S.start) day=Math.floor((new Date(new Date().toDateString())-new Date(S.start+"T00:00:00"))/864e5)+1;
+  const now=new Date(); const todayStr=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
+  const day=tradingDay(S.start,todayStr);
   $("p1").style.width=Math.max(0,Math.min(30,day))/30*100+"%";
   $("p2").style.width=Math.max(0,Math.min(30,day-30))/30*100+"%";
-  $("dayText").textContent = !S.start?"Set a start date in the Journal tab.":day<1?"Starts "+S.start:day>60?"60 days complete":"Day "+day+" of 60 · "+(day<=30?"studying markets":"paper trading");
+  $("dayText").textContent = !S.start?"Set a start date in the Journal tab.":day<1?"Starts "+S.start:day>60?"60 trading days complete":"Trading day "+day+" of 60 · "+(day<=30?"studying markets":"paper trading");
 }
 
 /* signal chips + size hint */
