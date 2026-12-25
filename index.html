@@ -109,6 +109,7 @@ svg{width:100%;height:auto;display:block}
 .jr label{margin-top:10px}
 .draft{font-size:12px;color:var(--muted)}
 textarea{font-family:inherit}
+.fchip{cursor:pointer;font:inherit;color:inherit}.fchip:hover{border-color:rgba(92,225,255,.6)}.fchip.on{background:linear-gradient(135deg,rgba(92,225,255,.28),rgba(139,124,255,.35));border-color:rgba(92,225,255,.7)}
 @media(max-width:780px){.markets{grid-template-columns:1fr}.list{max-height:260px}.big{font-size:36px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
@@ -485,20 +486,36 @@ function tagNews(h){
   let p=0,n=0; w.forEach(x=>{if(NPOS.has(x))p++; if(NNEG.has(x))n++;});
   return {category:cat,tone:p>n?"positive":n>p?"negative":"neutral"};
 }
+const CAT_LABEL={"other":"General news","macro/market":"Market-wide","legal/regulatory":"Legal / rules","product/AI":"Products & AI","earnings":"Earnings","analyst":"Analyst views","deal":"Deals"};
+const TONE_LABEL={"positive":"Good news","negative":"Bad news","neutral":"Neutral"};
+let nFilter="";
 function renderNews(){
   const st=S.newsStats;
   let h="";
   if(st&&st.measured){
-    const rows=o=>Object.entries(o).sort((a,b)=>b[1].n-a[1].n).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.n}</td><td class="${v.avg_abnormal_pct>=0?"up":"down"}"><b>${v.avg_abnormal_pct>=0?"+":""}${v.avg_abnormal_pct}%</b></td><td>${v.pct_up}%</td><td>${v.enough_data?'<span class="tag w">Can influence trades</span>':'<span class="tag" style="background:rgba(255,199,107,.15);color:#FFC76B">Not enough data</span>'}</td></tr>`).join("");
-    h=`<p class="fine" style="margin:0 0 8px">${st.measured} of ${st.headlines} headlines measured so far (the rest are too recent). Move is the stock's 2-day return minus the S&amp;P 500's.</p>
-    <div class="scroll"><table><tr><th>Category</th><th>Measured</th><th>Avg move vs S&amp;P</th><th>Went up</th><th>Status</th></tr>${rows(st.by_category)}</table></div>
-    <div class="scroll"><table><tr><th>Tone</th><th>Measured</th><th>Avg move vs S&amp;P</th><th>Went up</th><th>Status</th></tr>${rows(st.by_tone)}</table></div>
+    const rows=(o,lab)=>Object.entries(o).sort((a,b)=>b[1].n-a[1].n).map(([k,v])=>`<tr><td>${esc(lab[k]||k)}</td><td>${v.n}</td><td class="${v.avg_abnormal_pct>=0?"up":"down"}"><b>${v.avg_abnormal_pct>=0?"+":""}${v.avg_abnormal_pct}%</b></td><td>${v.pct_up}%</td><td>${v.enough_data?'<span class="tag w">Can influence trades</span>':'<span class="tag" style="background:rgba(255,199,107,.15);color:#FFC76B">Not enough data</span>'}</td></tr>`).join("");
+    h=`<p class="fine" style="margin:0 0 8px">${st.measured} of ${st.headlines} headlines measured so far (the rest are too recent). "Avg move" is how much the stock beat or lagged the S&amp;P 500 over the 2 days after the headline.</p>
+    <div class="scroll"><table><tr><th>Kind of news</th><th>Measured</th><th>Avg move vs S&amp;P</th><th>Went up</th><th>Status</th></tr>${rows(st.by_category,CAT_LABEL)}</table></div>
+    <div class="scroll"><table><tr><th>Tone</th><th>Measured</th><th>Avg move vs S&amp;P</th><th>Went up</th><th>Status</th></tr>${rows(st.by_tone,TONE_LABEL)}</table></div>
     <p class="fine">This shows association, not cause. Many things move a stock at once, and small samples are noisy.</p>`;
   } else h=`<div class="empty" style="padding:24px 0">No impact stats yet. The bot saves headlines every day and needs a few days of prices after each one before it can measure anything. ${st?`So far: ${st.headlines} headlines saved.`:""}</div>`;
   $("nstats").innerHTML=h;
-  const L=[...S.newsLog].sort((a,b)=>(b.published||b.seen_on||"").localeCompare(a.published||a.seen_on||"")).slice(0,60);
-  $("nlog").innerHTML=L.length?L.map(n=>`<div class="n" style="margin-bottom:8px"><b>${esc(n.headline)}</b><small>${esc(n.ticker)} · ${esc(n.source||"")} · ${esc(n.published||n.seen_on||"")}</small><p><span class="chip">${esc(n.category)}</span><span class="chip">${esc(n.tone)}</span></p></div>`).join(""):`<p class="name">No headlines saved yet.</p>`;
+
+  const chipBtn=(f,txt,tip)=>`<button type="button" class="chip fchip${nFilter===f?" on":""}" data-f="${esc(f)}" title="${esc(tip||"")}">${esc(txt)}</button>`;
+  const bar=`<div class="n" style="margin-bottom:12px"><b>How to read this</b>
+    <p><b>Kind of news</b> is what the headline is about. <b>Tone</b> is whether the words sound good or bad for the company. The bot labels both automatically from the headline's words, so some labels will be wrong. Tap any label to show only that kind.</p>
+    <p style="margin-top:8px">${chipBtn("","Show all")}${Object.entries(CAT_LABEL).map(([k,v])=>chipBtn("c:"+k,v)).join("")}${Object.entries(TONE_LABEL).map(([k,v])=>chipBtn("t:"+k,v)).join("")}</p></div>`;
+  let L=[...S.newsLog].sort((a,b)=>(b.published||b.seen_on||"").localeCompare(a.published||a.seen_on||""));
+  if(nFilter.startsWith("c:")) L=L.filter(n=>n.category===nFilter.slice(2));
+  if(nFilter.startsWith("t:")) L=L.filter(n=>n.tone===nFilter.slice(2));
+  const total=L.length; L=L.slice(0,60);
+  const card=n=>{
+    const link=/^https?:\/\//.test(n.url||"")?`<a href="${esc(n.url)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">${esc(n.headline)}</a>`:esc(n.headline);
+    return `<div class="n" style="margin-bottom:8px"><b>${link}</b><small>${esc(n.ticker)} · ${esc(n.source||"")} · ${esc(n.published||n.seen_on||"")}</small>
+      <p>${chipBtn("c:"+n.category,CAT_LABEL[n.category]||n.category)}${chipBtn("t:"+n.tone,TONE_LABEL[n.tone]||n.tone)}</p></div>`; };
+  $("nlog").innerHTML=bar+(L.length?L.map(card).join("")+(total>60?`<p class="fine">Showing the newest 60 of ${total}.</p>`:""):`<p class="name">No headlines match.</p>`);
 }
+$("nlog").addEventListener("click",e=>{ const c=e.target.closest(".fchip"); if(!c) return; nFilter=c.dataset.f||""; renderNews(); });
 function saveHeadlines(t,info){
   let n=0; const d=today();
   (info.news||[]).forEach(x=>{ if(!x.headline||S.newsLog.some(y=>y.ticker===t&&y.headline===x.headline)) return;

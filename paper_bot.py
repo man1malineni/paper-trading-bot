@@ -82,9 +82,9 @@ CATS = [("earnings", ["earnings","revenue","profit","quarter","guidance","eps","
         ("legal/regulatory", ["lawsuit","sues","sued","antitrust","probe","investigation","regulator","fine","ban","tariff","sec","doj","ftc","export"]),
         ("deal", ["acquire","acquisition","merger","buyout","stake","deal"]),
         ("product/AI", ["launch","unveil","ai","chip","model","product","partnership","contract","announces"]),
-        ("macro/market", ["fed","inflation","rates","jobs","gdp","market","stocks","dow","nasdaq","recession"])]
-POS = {"beat","beats","surge","surges","soar","soars","jump","jumps","record","rally","gain","gains","upgrade","raises","strong","wins","growth","boost"}
-NEG = {"miss","misses","plunge","plunges","fall","falls","drop","drops","slump","cut","cuts","downgrade","lawsuit","probe","fine","ban","weak","warns","warn","decline","fear","tumble","tumbles","slide","slides"}
+        ("macro/market", ["fed","inflation","rates","gdp","recession","tariffs","treasury","oil prices"])]
+POS = {"rise","rises","higher","tops","outperform","outperforms","buy","bullish","soars","rallies","beat","beats","surge","surges","soar","soars","jump","jumps","record","rally","gain","gains","upgrade","raises","strong","wins","growth","boost"}
+NEG = {"lower","slumps","sinks","bearish","sell","crash","layoffs","miss","misses","plunge","plunges","fall","falls","drop","drops","slump","cut","cuts","downgrade","lawsuit","probe","fine","ban","weak","warns","warn","decline","fear","tumble","tumbles","slide","slides"}
 BLOCK_CATS = {"legal/regulatory", "earnings"}   # negative news in these categories blocks a new entry
 
 # ---------- data ----------
@@ -130,7 +130,11 @@ def tag(headline):
     """Crude keyword tagger. Transparent on purpose: you can read exactly why a headline got its label."""
     words = set(re.findall(r"[a-z&/']+", headline.lower()))
     cat = next((c for c, keys in CATS if any(k in words or (" " in k and k in headline.lower()) for k in keys)), "other")
-    tone = "positive" if len(words & POS) > len(words & NEG) else "negative" if len(words & NEG) > len(words & POS) else "neutral"
+    pos, neg = len(words & POS), len(words & NEG)
+    low_text = headline.lower()
+    pos += len(re.findall(r"\b(?:up|gains?|jumps?|climbs?)\s+\d", low_text)) + len(re.findall(r"\b(?:up|rises?)\s+(?:\d|in a|for|over|7|\w+ days)", low_text))
+    neg += len(re.findall(r"\b(?:down|falls?|drops?|slides?)\s+\d", low_text))
+    tone = "positive" if pos > neg else "negative" if neg > pos else "neutral"
     return cat, tone
 
 def fetch_news(ticker):
@@ -144,7 +148,8 @@ def fetch_news(ticker):
         src = (c.get("provider") or {}).get("displayName") or c.get("publisher") or ""
         pub = c.get("pubDate") or it.get("providerPublishTime")
         if isinstance(pub, (int, float)): pub = dt.datetime.utcfromtimestamp(pub).strftime("%Y-%m-%d")
-        if title and pub: out.append({"headline": title, "source": src, "published": str(pub)[:10]})
+        url = ((c.get("canonicalUrl") or {}).get("url") or (c.get("clickThroughUrl") or {}).get("url") or it.get("link") or "")
+        if title and pub: out.append({"headline": title, "source": src, "published": str(pub)[:10], "url": url})
     return out
 
 def load_news(): return json.loads(NEWS_FILE.read_text()) if NEWS_FILE.exists() else []
@@ -276,6 +281,8 @@ def run():
     prices = {t: float(f["Close"].iloc[-1]) for t, f in frames.items()}
     m = frames[MARKET_TICKER].iloc[-1]; market_ok = bool(m["Close"] > m["sma50"])
     news = load_news(); added = collect_news(news, frames.keys(), bar_date)
+    for n in news: n["category"], n["tone"] = tag(n["headline"])   # re-apply the current tagging rules to saved headlines
+    NEWS_FILE.write_text(json.dumps(news, indent=1))
     stats = compute_impact(frames, news)
 
     # 1) fill pending entries at today's open (trade phase only)
