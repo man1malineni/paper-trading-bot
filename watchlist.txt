@@ -1,0 +1,8 @@
+# Add extra stocks here, one per line. The bot picks them up on its next run.
+# Optional: add the area after a comma so the "max 2 per area" rule groups them correctly.
+# Areas: Indexes, Technology, Financials, Healthcare, Consumer, Beauty & consumer brands, Staples,
+#        Energy, Industrials, Utilities & real estate, Materials, Communication, Bonds, gold, international
+# Examples (remove the # to turn one on):
+# PINS, Technology
+# SNAP, Technology
+# DG, Consumer

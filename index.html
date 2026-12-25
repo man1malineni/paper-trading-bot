@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trading bot lab</title>
+<style>
+:root{
+  --bg:#060914; --bg2:#0B1124; --glass:rgba(20,28,56,.55); --line:rgba(130,160,255,.16);
+  --ink:#EAF0FF; --muted:#8C9AC4; --cyan:#5CE1FF; --violet:#8B7CFF; --win:#4DF0B0; --loss:#FF6B8B;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{min-height:100vh;color:var(--ink);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:
+   radial-gradient(900px 500px at 85% -10%,rgba(139,124,255,.22),transparent 60%),
+   radial-gradient(700px 500px at -5% 20%,rgba(92,225,255,.14),transparent 60%),var(--bg);
+  background-attachment:fixed}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 80px}
+header{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:flex-end}
+h1{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+h1 span{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);margin-top:6px;max-width:52ch}
+.day{min-width:260px}
+.day small{color:var(--muted);display:block;margin-bottom:6px}
+.track{height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;display:flex;gap:3px}
+.track div{flex:1;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .8s cubic-bezier(.2,.8,.2,1)}
+nav{display:inline-flex;gap:4px;margin:26px 0 18px;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--glass);backdrop-filter:blur(12px)}
+nav button{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:600;padding:8px 18px;border-radius:10px;cursor:pointer;transition:.25s}
+nav button:hover{color:var(--ink)}
+nav button.on{background:linear-gradient(135deg,rgba(92,225,255,.2),rgba(139,124,255,.25));color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.panel{display:none}.panel.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(14px)}
+.markets{display:grid;grid-template-columns:260px 1fr;gap:18px}
+.list{padding:10px;max-height:640px;overflow:auto}
+.grp{font-size:12px;color:var(--muted);padding:12px 10px 6px}
+.item{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);font:inherit;padding:9px 10px;border-radius:10px;cursor:pointer;transition:.2s}
+.item:hover{background:rgba(255,255,255,.05)}
+.item.on{background:linear-gradient(135deg,rgba(92,225,255,.18),rgba(139,124,255,.2));box-shadow:inset 0 0 0 1px var(--line)}
+.item b{font-weight:700}.item span{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.detail{padding:26px;min-height:420px}
+.big{font-size:44px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.chg{font-weight:700;font-variant-numeric:tabular-nums;margin-left:10px}
+.up{color:var(--win)}.down{color:var(--loss)}
+.name{color:var(--muted)}
+.lede{margin:14px 0 4px;max-width:70ch;color:#CFD8F5}
+h3{font-size:15px;margin:26px 0 10px}
+.news{display:grid;gap:10px}
+.n{padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);transition:.25s}
+.n:hover{border-color:rgba(92,225,255,.4);transform:translateY(-1px)}
+.n b{display:block}.n small{color:var(--muted)}.n p{margin-top:6px;color:#C3CDEE;font-size:14px}
+.empty{color:var(--muted);padding:60px 0;text-align:center}
+.load{display:grid;gap:12px;margin-top:20px}
+.sk{height:56px;border-radius:14px;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.1),rgba(255,255,255,.04));background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.err{padding:14px 16px;border-radius:14px;border:1px solid rgba(255,107,139,.4);background:rgba(255,107,139,.08);margin-top:16px}
+.btn{border:0;font:inherit;font-weight:700;cursor:pointer;color:#05101F;background:linear-gradient(135deg,var(--cyan),var(--violet));padding:10px 18px;border-radius:12px;transition:.25s}
+.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.fine{color:var(--muted);font-size:12.5px;margin-top:22px}
+form.row,.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted)}
+input,select,textarea{font:inherit;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;padding:9px 11px;transition:.2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(92,225,255,.18)}
+option{color:#000}
+.pad{padding:22px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:18px 0}
+.stat{padding:16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.stat b{display:block;font-size:26px;font-variant-numeric:tabular-nums}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line);font-size:14px}
+th{color:var(--muted);font-weight:600;font-size:13px}
+.x{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:15px}.x:hover{color:var(--loss)}
+.scroll{overflow-x:auto}
+svg{width:100%;height:auto;display:block}
+.checks{list-style:none;padding:0;display:grid;gap:8px;margin:14px 0 22px}
+.checks label{flex-direction:row;align-items:center;color:var(--ink);font-size:15px;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer;transition:.2s}
+.checks label:hover{background:rgba(255,255,255,.04)}
+.checks input{width:18px;height:18px;accent-color:#5CE1FF;padding:0}
+.note{padding:12px 16px;border-left:2px solid var(--violet);background:rgba(255,255,255,.03);border-radius:0 12px 12px 0;margin-top:10px}
+.note small{color:var(--muted);display:block}
+
+.acct{display:flex;flex-wrap:wrap;gap:14px;align-items:baseline;margin-bottom:6px}
+.acct .big{font-size:40px}
+.hint{font-size:13px;color:var(--muted);min-height:20px;flex-basis:100%}
+.hint.warn{color:#FFC76B}
+.sigs{display:flex;flex-wrap:wrap;gap:8px;flex-basis:100%}
+.sigs label{flex-direction:row;align-items:center;gap:6px;color:var(--ink);padding:6px 11px;border:1px solid var(--line);border-radius:99px;cursor:pointer;font-size:13px;transition:.2s}
+.sigs label:has(input:checked){background:linear-gradient(135deg,rgba(92,225,255,.2),rgba(139,124,255,.25));border-color:rgba(92,225,255,.5)}
+.sigs input{display:none}
+.tr{cursor:pointer;transition:background .2s}.tr:hover{background:rgba(255,255,255,.04)}
+.why{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--cyan);font:inherit;font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;cursor:pointer;transition:.2s}
+.why:hover{background:rgba(92,225,255,.12)}
+.ov td{padding:0;border-bottom:1px solid var(--line)}
+.ovbox{margin:6px 0 14px;padding:18px;border-radius:14px;border:1px solid var(--line);background:rgba(10,16,38,.6);animation:in .3s ease}
+.ovgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.ovgrid div{padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.04)}
+.ovgrid small{display:block;color:var(--muted);font-size:12px}
+.chip{display:inline-block;padding:3px 10px;margin:2px 4px 2px 0;border-radius:99px;font-size:12.5px;background:rgba(139,124,255,.18);border:1px solid rgba(139,124,255,.4)}
+.ovbox h4{font-size:13px;color:var(--muted);margin:14px 0 6px;font-weight:600}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.tag.w{background:rgba(77,240,176,.15);color:var(--win)}.tag.l{background:rgba(255,107,139,.15);color:var(--loss)}
+.jr{margin-top:14px;padding:18px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.jr.win{border-left:3px solid var(--win)}.jr.loss{border-left:3px solid var(--loss)}
+.jr header{align-items:center;gap:10px;justify-content:flex-start;margin-bottom:8px}
+.jr textarea{width:100%;margin-top:4px;resize:vertical}
+.jr label{margin-top:10px}
+.draft{font-size:12px;color:var(--muted)}
+textarea{font-family:inherit}
+@media(max-width:780px){.markets{grid-template-columns:1fr}.list{max-height:260px}.big{font-size:36px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Trading bot <span>lab</span></h1>
+      <p class="sub">A 60-day test: 30 days studying markets, then 30 days of paper trading to measure the bot's win rate.</p>
+      <p class="sub" id="liveNote" style="margin-top:4px;font-size:13px"></p>
+    </div>
+    <div class="day">
+      <small id="dayText">Set a start date in the Journal tab.</small>
+      <div class="track"><div><i id="p1"></i></div><div><i id="p2"></i></div></div>
+    </div>
+  </header>
+
+  <nav id="tabs">
+    <button class="on" data-t="markets">Markets</button>
+    <button data-t="trades">Paper trades</button>
+    <button data-t="data">Data log</button>
+    <button data-t="news">News impact</button>
+    <button data-t="journal">Journal</button>
+  </nav>
+
+  <!-- MARKETS -->
+  <div class="panel on" id="markets">
+    <div class="markets">
+      <div class="glass list" id="list"></div>
+      <div class="glass detail" id="detail"><div class="empty">Pick an index or a stock to see its latest price and news.</div></div>
+    </div>
+  </div>
+
+  <!-- TRADES -->
+  <div class="panel" id="trades">
+    <div class="glass pad">
+      <div class="acct"><span class="name">Paper account</span><span class="big" id="bal"></span><span class="chg" id="balChg"></span>
+        <span class="hint" style="flex-basis:auto">Started with $20,000. Cash only, no margin. Fees and slippage are not included.</span></div>
+      <div class="stats" id="stats"></div>
+      <div id="chart"></div>
+    </div>
+    <div class="glass pad" style="margin-top:18px">
+      <h3 style="margin-top:0">Log a closed trade</h3>
+      <form id="tradeForm" class="row" autocomplete="off">
+        <label>Filled (opened) <input type="date" id="tOpen"></label>
+        <label>Closed <input type="date" id="tDate" required></label>
+        <label>Ticker <input id="tTicker" size="7" placeholder="NVDA" required></label>
+        <label>Side <select id="tSide"><option>Long</option><option>Short</option></select></label>
+        <label>Shares <input id="tQty" type="number" step="1" min="1" required style="width:90px"></label>
+        <label>Entry $ <input id="tIn" type="number" step="0.01" min="0" required style="width:100px"></label>
+        <label>Exit $ <input id="tOut" type="number" step="0.01" min="0" required style="width:100px"></label>
+        <label>Stop $ <input id="tStop" type="number" step="0.01" min="0" required style="width:100px"></label>
+        <label>Target $ <input id="tTarget" type="number" step="0.01" min="0" style="width:100px"></label>
+        <label>Bot confidence <select id="tConf"><option>Low</option><option selected>Medium</option><option>High</option></select></label>
+        <div class="hint" id="sizeHint">Enter shares, entry and stop to see your position size and risk.</div>
+        <div style="flex-basis:100%"><span class="name" style="font-size:13px">What did the bot look at? (tap all that apply)</span></div>
+        <div class="sigs" id="sigs"></div>
+        <label style="flex-basis:100%">Why the bot took it <textarea id="tWhy" rows="2" placeholder="In plain words: what did it see, and why did that mean buy or sell?"></textarea></label>
+        <button class="btn" type="submit">Log trade</button>
+      </form>
+    </div>
+    <div class="glass pad" style="margin-top:18px">
+      <div class="scroll"><table id="table"></table></div>
+    </div>
+  </div>
+
+  <!-- NEWS -->
+  <div class="panel" id="news">
+    <div class="glass pad">
+      <h3 style="margin-top:0">How news moves these stocks</h3>
+      <p class="name">The bot saves headlines every day, tags each one (category and tone), then measures how the stock moved against the S&amp;P 500 over the next 2 trading days. Averages are shown per category. A category only influences a trade once it has 10+ measured reactions. Before that, the bot has just two fixed safety rules.</p>
+      <div id="nstats"></div>
+      <h3>Headline log</h3>
+      <div id="nlog"></div>
+    </div>
+  </div>
+
+  <!-- DATA -->
+  <div class="panel" id="data">
+    <div class="glass pad">
+      <h3 style="margin-top:0">Data collection log</h3>
+      <p class="name">Every row says where it came from. "Bot log" rows come from the bot's daily runs. "Backfilled" rows were looked up later and carry the date they were added, so nobody mistakes them for live daily logging.</p>
+      <div class="stats" id="dstats"></div>
+      <div class="row">
+        <button class="btn" id="backfillBtn" type="button">Backfill from start date to today</button>
+        <label>Import bot's data_log.csv <input type="file" id="csvFile" accept=".csv"></label>
+      </div>
+      <p class="hint" id="bfStatus" style="margin-top:10px"></p>
+      <div class="scroll"><table id="dtable"></table></div>
+    </div>
+  </div>
+
+  <!-- JOURNAL -->
+  <div class="panel" id="journal">
+    <div class="glass pad">
+      <div class="row">
+        <label>Start date <input type="date" id="start"></label>
+        <button class="btn ghost" id="clearBtn" type="button">Clear everything</button>
+        <button class="btn" id="ghBtn" type="button">Load latest from GitHub</button>
+        <label>Or import bot log <input type="file" id="importFile" accept=".json"></label>
+      </div>
+      <ul class="checks" id="checks"></ul>
+      <h3 style="margin-top:0">Trade journal</h3><p class="name" style="margin-bottom:6px">Every logged trade gets an entry. Wins record the steps that worked. Losses record what happened, the errors, and how to avoid them. Edit anything.</p><div id="tj"></div><h3 style="margin-top:30px">General notes</h3>
+      <form id="noteForm">
+        <label>Note <textarea id="nText" rows="3" placeholder="What worked, what broke, what you changed."></textarea></label>
+        <button class="btn" type="submit" style="margin-top:10px">Add note</button>
+      </form>
+      <div id="notes"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const GROUPS = [
+  ["Indexes", [["SPY","S&P 500 (ETF)"],["QQQ","Nasdaq 100 (ETF)"],["DIA","Dow Jones (ETF)"],["IWM","Russell 2000 (ETF)"]]],
+  ["Big tech", [["NVDA","NVIDIA"],["AAPL","Apple"],["MSFT","Microsoft"],["GOOGL","Alphabet"],["AMZN","Amazon"],["META","Meta Platforms"],["AVGO","Broadcom"],["TSLA","Tesla"],["ORCL","Oracle"],["NFLX","Netflix"]]],
+  ["More tech", [["AMD","AMD"],["TSM","Taiwan Semiconductor"],["QCOM","Qualcomm"],["MU","Micron"],["INTC","Intel"],["CRM","Salesforce"],["ADBE","Adobe"],["PLTR","Palantir"],["IBM","IBM"],["CSCO","Cisco"],["UBER","Uber"],["XLK","Tech sector (ETF)"],["SMH","Semiconductors (ETF)"]]],
+  ["Financials", [["JPM","JPMorgan Chase"],["V","Visa"],["MA","Mastercard"],["BAC","Bank of America"],["GS","Goldman Sachs"],["BRK-B","Berkshire Hathaway"],["XLF","Financials (ETF)"]]],
+  ["Healthcare", [["LLY","Eli Lilly"],["UNH","UnitedHealth"],["JNJ","Johnson & Johnson"],["PFE","Pfizer"],["MRK","Merck"],["ABBV","AbbVie"],["TMO","Thermo Fisher"],["XLV","Healthcare (ETF)"]]],
+  ["Consumer", [["WMT","Walmart"],["COST","Costco"],["HD","Home Depot"],["MCD","McDonald's"],["NKE","Nike"],["SBUX","Starbucks"],["TGT","Target"],["LOW","Lowe's"],["TJX","TJX Companies"],["ROST","Ross Stores"],["CMG","Chipotle"],["XLY","Consumer discretionary (ETF)"]]],
+  ["Beauty & consumer brands", [["ELF","e.l.f. Beauty"],["ULTA","Ulta Beauty"],["EL","Estée Lauder"],["LULU","Lululemon"],["CELH","Celsius Holdings"],["MNST","Monster Beverage"],["ONON","On Holding"],["DECK","Deckers (Hoka, UGG)"],["CROX","Crocs"],["ANF","Abercrombie & Fitch"]]],
+  ["Staples", [["KO","Coca-Cola"],["PG","Procter & Gamble"],["PEP","PepsiCo"],["XLP","Staples (ETF)"]]],
+  ["Energy", [["XOM","Exxon Mobil"],["CVX","Chevron"],["COP","ConocoPhillips"],["XLE","Energy (ETF)"]]],
+  ["Industrials", [["CAT","Caterpillar"],["BA","Boeing"],["GE","GE Aerospace"],["HON","Honeywell"],["UPS","UPS"],["XLI","Industrials (ETF)"]]],
+  ["Utilities & real estate", [["NEE","NextEra Energy"],["DUK","Duke Energy"],["XLU","Utilities (ETF)"],["PLD","Prologis"],["AMT","American Tower"],["XLRE","Real estate (ETF)"]]],
+  ["Materials & media", [["LIN","Linde"],["FCX","Freeport-McMoRan"],["NEM","Newmont"],["DIS","Disney"],["T","AT&T"],["VZ","Verizon"]]],
+  ["Bonds, gold, international", [["TLT","Long-term Treasuries (ETF)"],["AGG","US bonds (ETF)"],["GLD","Gold (ETF)"],["EFA","Developed countries (ETF)"],["EEM","Emerging markets (ETF)"]]]
+];
+const CHECKS = ["Pulling daily price data for my watchlist","Bot reads charts and labels patterns","Written rules for entries and exits","Paper trading account connected","Daily review of what the bot got right and wrong"];
+const START_BAL = 20000;
+const SIGNALS = ["Trend direction","Breakout","Support / resistance","Moving average cross","RSI","Volume spike","News catalyst","Earnings","Market (S&P) direction"];
+let S = {start:"2026-12-20",checks:[],trades:[],notes:[],dataLog:[],newsLog:[],newsStats:null};
+let selected = null; const cache = {}; const open = new Set();
+const $ = id => document.getElementById(id);
+const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = n => (n>=0?"+":"")+n.toFixed(2)+"%";
+const usd = n => (n<0?"-":"")+"$"+Math.abs(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const usdS = n => (n>=0?"+":"-")+"$"+Math.abs(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const pnl = t => (t.side==="Long"?t.out-t.in:t.in-t.out)*t.qty;
+const retPct = t => ((t.side==="Long"?t.out-t.in:t.in-t.out)/t.in)*100;
+const balance = () => START_BAL + S.trades.reduce((a,t)=>a+pnl(t),0);
+
+/* tabs */
+$("tabs").onclick = e => { const t=e.target.dataset.t; if(!t) return;
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id===t)); };
+
+/* markets list */
+$("list").innerHTML = GROUPS.map(([g,items])=>`<div class="grp">${g}</div>`+items.map(([t,n])=>
+  `<button class="item" data-t="${t}"><b>${t}</b><span>${n}</span></button>`).join("")).join("");
+$("list").onclick = e => { const b=e.target.closest(".item"); if(b) pick(b.dataset.t); };
+function nameOf(t){ for(const [,i] of GROUPS){const f=i.find(x=>x[0]===t); if(f) return f[1];} return t; }
+
+async function callClaude(body){
+  const r = await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-6",max_tokens:1000,...body})});
+  if(!r.ok) throw new Error("API "+r.status);
+  const d = await r.json();
+  const txt = d.content.filter(b=>b.type==="text").map(b=>b.text).join("\n");
+  return JSON.parse(txt.slice(txt.indexOf("{"), txt.lastIndexOf("}")+1));
+}
+
+async function pick(t){
+  selected=t;
+  document.querySelectorAll(".item").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  if(cache[t]) return showInfo(t,cache[t]);
+  $("detail").innerHTML = head(t)+`<div class="load"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div><p class="fine">Searching the web for the latest on ${esc(t)}...</p>`;
+  try{
+    const info = await callClaude({tools:[{type:"web_search_20250305",name:"web_search"}],
+      system:"You are a market data assistant. Use web search for current info. Respond with ONLY a JSON object, no markdown, no preamble. Never invent numbers: use null if you cannot find a value.",
+      messages:[{role:"user",content:`Latest info for ${t} (${nameOf(t)}). Return JSON: {"price":number|null,"changePct":number|null,"asOf":"short time note","summary":"2 sentences on what it is and how it has been trading lately","news":[{"headline":"...","source":"...","when":"...","takeaway":"one sentence on why it matters to a trader"}]}. Give the 4 newest news items.`}]});
+    cache[t]=info; if(selected===t) showInfo(t,info);
+  }catch(err){
+    if(selected===t) $("detail").innerHTML = head(t)+`<div class="err">Couldn't load live data for ${esc(t)}. Live lookups only work when this page runs inside Claude. Try again, or check the ticker on Yahoo Finance or Google Finance.</div><p style="margin-top:16px"><button class="btn ghost" onclick="delete cache['${t}'];pick('${t}')">Retry</button></p>`;
+  }
+}
+function head(t,info){
+  const p = info&&info.price!=null ? `<span class="big">$${Number(info.price).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}</span>` : `<span class="big">${esc(t)}</span>`;
+  const c = info&&info.changePct!=null ? `<span class="chg ${info.changePct>=0?"up":"down"}">${fmt(Number(info.changePct))}</span>` : "";
+  return `<div class="name">${esc(t)} · ${esc(nameOf(t))}</div><div>${p}${c}</div>`;
+}
+function showInfo(t,info){
+  $("detail").innerHTML = head(t,info)+
+    (info.asOf?`<div class="fine" style="margin-top:2px">${esc(info.asOf)}</div>`:"")+
+    `<p class="lede">${esc(info.summary)}</p><h3>Latest news</h3><div class="news">`+
+    (info.news||[]).map(n=>`<div class="n"><b>${esc(n.headline)}</b><small>${esc(n.source)} · ${esc(n.when)}</small><p>${esc(n.takeaway)}</p></div>`).join("")+
+    `</div><p style="margin-top:22px"><button class="btn ghost" id="saveNews">Save headlines to news log</button> <button class="btn" id="useBtn">Log a paper trade on ${esc(t)}</button></p>
+     <p class="fine">Prices and news come from a live web search and may be delayed or wrong. Verify before relying on them. This is not financial advice.</p>`;
+  $("saveNews").onclick=e=>{const n=saveHeadlines(t,info); e.target.textContent=n?`Saved ${n} headline${n>1?"s":""}`:"Already saved";};
+  $("useBtn").onclick=()=>{ $("tTicker").value=t; document.querySelector('nav button[data-t="trades"]').click(); $("tQty").focus(); };
+}
+
+/* timeline */
+function renderTimeline(){
+  let day=0; if(S.start) day=Math.floor((new Date(new Date().toDateString())-new Date(S.start+"T00:00:00"))/864e5)+1;
+  $("p1").style.width=Math.max(0,Math.min(30,day))/30*100+"%";
+  $("p2").style.width=Math.max(0,Math.min(30,day-30))/30*100+"%";
+  $("dayText").textContent = !S.start?"Set a start date in the Journal tab.":day<1?"Starts "+S.start:day>60?"60 days complete":"Day "+day+" of 60 · "+(day<=30?"studying markets":"paper trading");
+}
+
+/* signal chips + size hint */
+$("sigs").innerHTML = SIGNALS.map(s=>`<label><input type="checkbox" value="${s}">${s}</label>`).join("");
+function updateHint(){
+  const q=+$("tQty").value, en=+$("tIn").value, st=+$("tStop").value, side=$("tSide").value, h=$("sizeHint");
+  h.className="hint";
+  if(!q||!en){ h.textContent="Enter shares, entry and stop to see your position size and risk."; return; }
+  const bal=balance(), cost=q*en, pct=cost/bal*100;
+  let msg=`Position: ${usd(cost)} (${pct.toFixed(1)}% of your ${usd(bal)} account).`;
+  if(st){ const bad = side==="Long"? st>=en : st<=en;
+    if(bad){ msg+=" Your stop is on the wrong side of your entry."; h.classList.add("warn"); }
+    else { const risk=Math.abs(en-st)*q; msg+=` Risk if stopped out: ${usd(risk)} (${(risk/bal*100).toFixed(2)}% of account).`; if(risk/bal>0.02){ msg+=" That's above the common 2% rule."; h.classList.add("warn"); } } }
+  if(cost>bal){ msg+=" That's more than your cash."; h.classList.add("warn"); }
+  h.textContent=msg;
+}
+["tQty","tIn","tStop","tSide"].forEach(id=>$(id).addEventListener("input",updateHint));
+
+/* render */
+function render(){
+  renderTimeline(); $("start").value=S.start;
+  $("checks").innerHTML = CHECKS.map((c,i)=>`<li><label><input type="checkbox" data-i="${i}" ${S.checks.includes(i)?"checked":""}>${c}</label></li>`).join("");
+  const bal=balance(), tot=bal-START_BAL;
+  $("bal").textContent=usd(bal);
+  $("balChg").textContent=S.trades.length?`${usdS(tot)} (${fmt(tot/START_BAL*100)})`:"";
+  $("balChg").className="chg "+(tot>=0?"up":"down");
+  const ps=S.trades.map(pnl), wins=ps.filter(p=>p>0), losses=ps.filter(p=>p<=0);
+  const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+  $("stats").innerHTML=[[ps.length,"trades"],[ps.length?(wins.length/ps.length*100).toFixed(0)+"%":"–","win rate"],
+    [wins.length?usdS(avg(wins)):"–","avg win"],[losses.length?usdS(avg(losses)):"–","avg loss"],[ps.length?usdS(tot):"–","net profit"]]
+    .map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+  if(ps.length){
+    let c=START_BAL; const pts=[START_BAL,...ps.map(p=>c+=p)], W=800,H=170,p=18, mn=Math.min(...pts), mx=Math.max(...pts), rg=(mx-mn)||1;
+    const x=i=>p+i/(pts.length-1||1)*(W-2*p), y=v=>H-p-(v-mn)/rg*(H-2*p);
+    $("chart").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Account balance after each trade"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#5CE1FF"/><stop offset="1" stop-color="#8B7CFF"/></linearGradient></defs>
+      <line x1="${p}" x2="${W-p}" y1="${y(START_BAL)}" y2="${y(START_BAL)}" stroke="rgba(130,160,255,.25)" stroke-dasharray="4 5"/>
+      <polyline fill="none" stroke="url(#g)" stroke-width="3" stroke-linejoin="round" points="${pts.map((v,i)=>x(i)+","+y(v)).join(" ")}"/>
+      ${pts.map((v,i)=>i?`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${ps[i-1]>0?"#4DF0B0":"#FF6B8B"}"/>`:"").join("")}</svg>
+      <p class="fine" style="margin:4px 0 0">Account balance after each trade. Dashed line is your $20,000 start.</p>`;
+  } else $("chart").innerHTML="";
+  renderTable(); renderJournal();
+}
+
+function renderTable(){
+  if(!S.trades.length){ $("table").innerHTML=`<tr><td style="color:var(--muted);border:0;padding:24px 0">No trades yet. Pick a stock in Markets, then log the bot's first paper trade above.</td></tr>`; return; }
+  $("table").innerHTML = `<tr><th>Closed</th><th>Ticker</th><th>Side</th><th>Shares</th><th>Entry</th><th>Exit</th><th>P/L</th><th></th><th></th></tr>` +
+    S.trades.map(t=>{ const p=pnl(t), o=open.has(t.id);
+      let row=`<tr class="tr" data-id="${t.id}"><td>${esc(t.date)}</td><td><b>${esc(t.ticker)}</b></td><td>${t.side}</td><td>${t.qty}</td><td>${t.in.toFixed(2)}</td><td>${t.out.toFixed(2)}</td><td class="${p>0?"up":"down"}"><b>${usdS(p)}</b></td><td><button class="why" data-id="${t.id}">${o?"Hide":"Why this trade"}</button></td><td><button class="x" data-del="${t.id}" aria-label="Delete trade">✕</button></td></tr>`;
+      if(o) row+=`<tr class="ov"><td colspan="9">${overview(t)}</td></tr>`;
+      return row; }).join("");
+}
+function overview(t){
+  const p=pnl(t), risk=t.stop?Math.abs(t.in-t.stop)*t.qty:null, bal0=START_BAL;
+  const rr = (t.target&&t.stop&&t.in!==t.stop)? (Math.abs(t.target-t.in)/Math.abs(t.in-t.stop)).toFixed(1)+" : 1":"–";
+  return `<div class="ovbox">
+    <span class="tag ${p>0?"w":"l"}">${p>0?"Win":"Loss"}</span> <b style="margin-left:6px">${esc(t.ticker)} ${t.side.toLowerCase()}, ${t.qty} shares</b>
+    <h4>What the bot looked at</h4>${t.signals.length?t.signals.map(s=>`<span class="chip">${esc(s)}</span>`).join(""):'<span class="name">No signals recorded</span>'}
+    <h4>Timeline</h4><p>${t.signalDate?"Signal "+esc(t.signalDate)+" → ":""}Filled ${esc(t.fillDate||"not recorded")} → Closed ${esc(t.date)}</p>
+    <h4>News the bot saw</h4>${(t.newsContext&&t.newsContext.length)?t.newsContext.map(n=>`<p>• ${esc(n)}</p>`).join(""):'<span class="name">No relevant headlines in the 2 days before entry</span>'}
+    ${(t.newsDuring&&t.newsDuring.length)?`<h4>News while the trade was open (possible influence, not proof)</h4>`+t.newsDuring.map(n=>`<p>• ${esc(n)}</p>`).join(""):""}
+    <h4>Why it took the trade</h4><p>${esc(t.why)||'<span class="name">No reason recorded</span>'}</p>
+    <div class="ovgrid">
+      <div><small>Bot confidence</small>${esc(t.conf)}</div>
+      <div><small>Position size</small>${usd(t.in*t.qty)}</div>
+      <div><small>Stop / target</small>${t.stop?"$"+t.stop.toFixed(2):"–"} / ${t.target?"$"+t.target.toFixed(2):"–"}</div>
+      <div><small>Reward : risk</small>${rr}</div>
+      <div><small>Risked</small>${risk!=null?usd(risk):"–"}</div>
+      <div><small>Result</small><span class="${p>0?"up":"down"}">${usdS(p)} (${fmt(retPct(t))})</span></div>
+    </div></div>`;
+}
+$("table").onclick = e => {
+  const d=e.target.closest("[data-del]"); if(d){ const id=+d.dataset.del; S.trades=S.trades.filter(t=>t.id!==id); render(); return; }
+  const r=e.target.closest("[data-id]"); if(r){ const id=+r.dataset.id; open.has(id)?open.delete(id):open.add(id); renderTable(); }
+};
+
+/* journal */
+function renderJournal(){
+  const act=document.activeElement; if(act&&act.closest&&act.closest("#tj")) return; // don't clobber typing
+  $("tj").innerHTML = S.trades.length ? [...S.trades].reverse().map(t=>{
+    const p=pnl(t), win=p>0, r=t.review||{};
+    const f=(k,label,rows)=>`<label>${label}<textarea rows="${rows}" data-id="${t.id}" data-k="${k}">${esc(r[k]||"")}</textarea></label>`;
+    return `<div class="jr ${win?"win":"loss"}"><header><span class="tag ${win?"w":"l"}">${win?"Win":"Loss"}</span><b>${esc(t.ticker)}</b><span class="name">${esc(t.date)}</span><span class="${win?"up":"down"}"><b>${usdS(p)}</b></span></header>
+      ${r.status==="loading"?'<div class="sk"></div><p class="draft">Drafting a review from your logged trade data...</p>':
+        (win? f("steps","Steps that led to this win (in order)",5)
+             : f("happened","What happened",3)+f("errors","Errors that could have been made",4)+f("avoid","What to do to avoid this next time",4))}
+      ${r.status==="error"?'<p class="draft">Couldn\'t draft automatically (this needs Claude to be running the page). Write it yourself above.</p>':r.status==="done"?'<p class="draft">Drafted by AI from the trade details you logged. Edit it so it matches what really happened.</p>':""}
+      <p style="margin-top:10px"><button class="btn ghost redo" data-id="${t.id}" type="button">Redraft with AI</button></p></div>`;
+  }).join("") : `<p style="color:var(--muted);margin:12px 0">No trades yet. Each logged trade adds an entry here.</p>`;
+  $("notes").innerHTML = S.notes.length?S.notes.map(n=>`<div class="note"><small>${esc(n.date)}</small>${esc(n.text)}</div>`).join(""):`<p style="color:var(--muted);margin-top:12px">No notes yet.</p>`;
+}
+$("tj").addEventListener("input",e=>{ const k=e.target.dataset.k; if(!k) return; const t=S.trades.find(x=>x.id===+e.target.dataset.id); if(t){ t.review=t.review||{}; t.review[k]=e.target.value; } });
+$("tj").addEventListener("focusout",()=>setTimeout(renderJournal,0));
+$("tj").addEventListener("click",e=>{ const b=e.target.closest(".redo"); if(b){ const t=S.trades.find(x=>x.id===+b.dataset.id); if(t) draftReview(t); } });
+
+async function draftReview(t){
+  const p=pnl(t), win=p>0;
+  t.review={status:"loading"}; renderJournal();
+  const facts={ticker:t.ticker,side:t.side,shares:t.qty,entry:t.in,exit:t.out,stop:t.stop,target:t.target||null,botConfidence:t.conf,signalsUsed:t.signals,botReasoning:t.why,profitLossUSD:+p.toFixed(2),returnPct:+retPct(t).toFixed(2),accountBalanceBeforeTrade:+(balance()-p).toFixed(2),stopWasHit: t.stop? (t.side==="Long"? t.out<=t.stop : t.out>=t.stop):null};
+  const shape = win ? '{"steps":"numbered list, 3-6 steps, each one line, covering the setup, entry, risk management and exit"}'
+                    : '{"happened":"2-3 sentences","errors":"numbered list of 2-4 specific errors that could have been made","avoid":"numbered list of 2-4 concrete rules or checks for next time"}';
+  try{
+    const out = await callClaude({system:"You write honest trade journal entries for a beginner paper trading an AI bot. Use ONLY the facts provided. Never invent indicator values, prices, news or chart details that are not in the data. If something is unknown, say what should be recorded next time. Respond with ONLY a JSON object. Plain text values, no markdown.",
+      messages:[{role:"user",content:`Trade data: ${JSON.stringify(facts)}\nThis trade was a ${win?"WIN":"LOSS"}. Return JSON in this shape: ${shape}`}]});
+    const fix=v=>Array.isArray(v)?v.join("\n"):String(v||"");
+    t.review = win ? {status:"done",steps:fix(out.steps)} : {status:"done",happened:fix(out.happened),errors:fix(out.errors),avoid:fix(out.avoid)};
+  }catch(err){ t.review={status:"error"}; }
+  renderJournal();
+}
+
+/* events */
+$("start").onchange=e=>{S.start=e.target.value;renderTimeline()};
+$("checks").onchange=e=>{const i=+e.target.dataset.i;S.checks=e.target.checked?[...S.checks,i]:S.checks.filter(x=>x!==i)};
+$("tradeForm").onsubmit=e=>{e.preventDefault();
+  const t={id:Date.now(),date:$("tDate").value,ticker:$("tTicker").value.toUpperCase().trim(),side:$("tSide").value,qty:Math.floor(+$("tQty").value),
+    in:+$("tIn").value,out:+$("tOut").value,stop:+$("tStop").value||null,target:+$("tTarget").value||null,conf:$("tConf").value,
+    fillDate:$("tOpen").value||null,signals:[...document.querySelectorAll("#sigs input:checked")].map(i=>i.value),why:$("tWhy").value.trim(),review:null};
+  if(t.qty*t.in>balance()){ const h=$("sizeHint"); h.textContent="That position costs more than your available cash. Reduce the shares."; h.className="hint warn"; return; }
+  S.trades.push(t); e.target.reset(); updateHint(); render(); draftReview(t);
+};
+$("noteForm").onsubmit=e=>{e.preventDefault();const t=$("nText").value.trim();if(!t)return;
+  S.notes.unshift({date:new Date().toISOString().slice(0,10),text:t});e.target.reset();renderJournal()};
+$("clearBtn").onclick=()=>{S={start:"",checks:[],trades:[],notes:[],dataLog:[],newsLog:[],newsStats:null};open.clear();render();renderData();renderNews()};
+function applyImport(d){
+  if(!Array.isArray(d.trades)) throw new Error("bad file");
+  S.start=d.start||S.start;
+  S.trades=d.trades.map(t=>({...t,qty:+t.qty,in:+t.in,out:+t.out,stop:t.stop?+t.stop:null,target:t.target?+t.target:null,signals:t.signals||[],why:t.why||"",conf:t.conf||"Medium"}));
+  S.notes=(d.notes||[]).map(n=>({date:n.date,text:n.text}));
+  S.newsLog=d.news||[]; S.newsStats=d.newsStats||null;
+  open.clear(); render(); renderNews();
+}
+function applyCsv(text){
+  const lines=text.trim().split(/\r?\n/); const h=lines.shift().split(","); const ix=k=>h.indexOf(k); let n=0;
+  for(const ln of lines){ const c=ln.split(","); const date=c[ix("date")], ticker=c[ix("ticker")], close=parseFloat(c[ix("close")]);
+    if(!date||!ticker||isNaN(close)) continue;
+    const i=S.dataLog.findIndex(x=>x.date===date&&x.ticker===ticker);
+    const row={date,ticker,close,source:"Bot log",addedOn:today()};
+    if(i>=0) S.dataLog[i]=row; else S.dataLog.push(row); n++; }
+  renderData(); return n;
+}
+$("importFile").onchange=async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  try{ applyImport(JSON.parse(await f.text())); }
+  catch(err){ alert("Couldn't read that file. Use tracker_import.json from the bot."); }
+  e.target.value="";
+};
+$("csvFile").onchange=async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const n=applyCsv(await f.text());
+  $("bfStatus").textContent=`Imported ${n} rows from the bot's log.`; e.target.value="";
+};
+/* Load the bot's latest files automatically. Works when this page is hosted next to them (GitHub Pages),
+   or by button from GitHub's raw files. Inside Claude it quietly does nothing. */
+const RAW="https://raw.githubusercontent.com/man1malineni/paper-trading-bot/main/";
+async function loadLatest(base,quiet){
+  try{
+    const r=await fetch(base+"tracker_import.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) throw new Error("no json");
+    applyImport(await r.json());
+    const c=await fetch(base+"bot_data/data_log.csv?t="+Date.now(),{cache:"no-store"}); if(c.ok) applyCsv(await c.text());
+    const last=(S.notes[0]||{}).date||"";
+    $("liveNote").textContent="Showing the bot's latest saved results"+(last?" (last run "+last+")":"")+".";
+    return true;
+  }catch(e){ if(!quiet) $("liveNote").textContent="Couldn't reach the bot's files from here. Use the Choose File buttons in the Journal and Data log tabs."; return false; }
+}
+$("ghBtn").onclick=()=>loadLatest(RAW,false);
+
+render(); renderData(); renderNews();
+loadLatest("",true);   // when hosted next to the bot files (GitHub Pages), show live results automatically
+</script>
+</body>
+</html>

@@ -37,6 +37,22 @@ UNIVERSE = {
 _seen = set(ORIGINAL_12)
 WATCHLIST = ORIGINAL_12 + [t for ts in UNIVERSE.values() for t in ts if not (t in _seen or _seen.add(t))]
 BUCKET_OF = {t: b for b, ts in UNIVERSE.items() for t in ts}
+
+# Extra stocks from watchlist.txt (one per line, optional area after a comma, e.g.  PINS, Technology).
+# Edit that file on GitHub to add stocks. No code changes needed. Lines starting with # are ignored.
+def load_extra():
+    f = Path(__file__).with_name("watchlist.txt")
+    if not f.exists(): return
+    areas = {k.lower(): k for k in UNIVERSE}
+    for line in f.read_text().splitlines():
+        line = line.split("#")[0].strip()
+        if not line: continue
+        parts = [p.strip() for p in line.split(",")]
+        t = parts[0].upper().replace(" ", "")
+        if not t or t in BUCKET_OF: continue
+        area = areas.get(parts[1].lower(), parts[1]) if len(parts) > 1 and parts[1] else "Added by me"
+        WATCHLIST.append(t); BUCKET_OF[t] = area
+load_extra()
 MAX_PER_BUCKET = 2
 MARKET_TICKER = "SPY"
 START_BALANCE = 20000.0
