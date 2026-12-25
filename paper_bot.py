@@ -155,14 +155,18 @@ def fetch_news(ticker):
 def load_news(): return json.loads(NEWS_FILE.read_text()) if NEWS_FILE.exists() else []
 
 def collect_news(news, tickers, today):
-    seen = {(n["ticker"], n["headline"]) for n in news}; added = 0
+    index = {(n["ticker"], n["headline"]): n for n in news}; added = 0
     for t in tickers:
         try: items = fetch_news(t)
         except Exception as e: print(f"news skip {t}: {e}"); continue
         for it in items:
-            if (t, it["headline"]) in seen: continue
+            old = index.get((t, it["headline"]))
+            if old is not None:
+                if not old.get("url") and it.get("url"): old["url"] = it["url"]   # add the article link to headlines saved earlier
+                continue
             cat, tone = tag(it["headline"])
-            news.append({"ticker": t, **it, "category": cat, "tone": tone, "seen_on": today}); seen.add((t, it["headline"])); added += 1
+            n = {"ticker": t, **it, "category": cat, "tone": tone, "seen_on": today}
+            news.append(n); index[(t, it["headline"])] = n; added += 1
     NEWS_FILE.write_text(json.dumps(news, indent=1)); return added
 
 def compute_impact(frames, news):

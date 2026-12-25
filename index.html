@@ -510,8 +510,10 @@ function renderNews(){
   if(nFilter.startsWith("t:")) L=L.filter(n=>n.tone===nFilter.slice(2));
   const total=L.length; L=L.slice(0,60);
   const card=n=>{
-    const link=/^https?:\/\//.test(n.url||"")?`<a href="${esc(n.url)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">${esc(n.headline)}</a>`:esc(n.headline);
-    return `<div class="n" style="margin-bottom:8px"><b>${link}</b><small>${esc(n.ticker)} · ${esc(n.source||"")} · ${esc(n.published||n.seen_on||"")}</small>
+    const direct=/^https?:\/\//.test(n.url||"");
+    const href=direct?n.url:"https://www.google.com/search?q="+encodeURIComponent(n.headline+" "+n.ticker);
+    const link=`<a href="${esc(href)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">${esc(n.headline)}</a>`;
+    return `<div class="n" style="margin-bottom:8px"><b>${link}</b><small>${esc(n.ticker)} · ${esc(n.source||"")} · ${esc(n.published||n.seen_on||"")}${direct?"":" · opens a web search for this headline"}</small>
       <p>${chipBtn("c:"+n.category,CAT_LABEL[n.category]||n.category)}${chipBtn("t:"+n.tone,TONE_LABEL[n.tone]||n.tone)}</p></div>`; };
   $("nlog").innerHTML=bar+(L.length?L.map(card).join("")+(total>60?`<p class="fine">Showing the newest 60 of ${total}.</p>`:""):`<p class="name">No headlines match.</p>`);
 }
