@@ -60,6 +60,11 @@ DATA_DAYS, TRADE_DAYS = 30, 30
 RISK_PER_TRADE = 0.01      # risk 1% of account per trade
 MAX_POSITION_PCT = 0.25    # no single position above 25% of account
 MAX_OPEN = 6
+MAX_NEW_PER_DAY = 2        # Risk Manager: at most this many new trades opened per day
+DAILY_LOSS_LIMIT = 0.03    # Risk Manager: no new trades if the account is down more than 3% since the last run
+MIN_REWARD_RISK = 1.0      # Risk Manager: reject trades whose target is closer than this multiple of the risk
+MAX_GAP_UP = 0.03          # Entry Timer: skip a setup if the next open is more than 3% above the signal close (chasing)
+EARNINGS_BLOCK_DAYS = 7    # Earnings check: no new trade if the company reports within this many days
 ATR_STOP_MULT, REWARD_RISK = 2.0, 1.5
 MAX_HOLD_DAYS = 15
 
@@ -75,6 +80,7 @@ def trading_day(start, end):
 DIR = Path("bot_data"); DIR.mkdir(exist_ok=True)
 STATE_FILE, LOG_FILE, OUT_FILE = DIR/"state.json", DIR/"data_log.csv", Path("tracker_import.json")
 NEWS_FILE, STATS_FILE = DIR/"news.json", DIR/"news_stats.json"
+EARN_FILE, SCAN_FILE = DIR/"earnings.json", Path("scanner.json")
 MIN_N = 10   # a news category needs at least this many measured reactions before the bot lets it influence a decision
 
 CATS = [("earnings", ["earnings","revenue","profit","quarter","guidance","eps","forecast","outlook"]),
@@ -215,6 +221,55 @@ def news_gate(news, stats, ticker, bar_date):
 def news_during(news, ticker, start, end):
     return [n for n in news if n["ticker"] == ticker and start <= n["published"] <= end]
 
+# ---------- earnings awareness (Earnings Analyst, simplified) ----------
+def next_earnings(ticker, today):
+    """Next earnings date (YYYY-MM-DD) from Yahoo Finance, cached for 3 days. None if unknown or a fund."""
+    cache = json.loads(EARN_FILE.read_text()) if EARN_FILE.exists() else {}
+    rec = cache.get(ticker)
+    cutoff = (dt.date.fromisoformat(today) - dt.timedelta(days=3)).isoformat()
+    if rec and rec["checked"] >= cutoff: return rec["next"]
+    nxt = None
+    try:
+        import yfinance as yf
+        cal = yf.Ticker(ticker).calendar
+        dates = (cal.get("Earnings Date") or []) if isinstance(cal, dict) else list(cal.loc["Earnings Date"])
+        future = sorted(str(d)[:10] for d in dates if str(d)[:10] >= today)
+        nxt = future[0] if future else None
+    except Exception: nxt = None
+    cache[ticker] = {"next": nxt, "checked": today}; EARN_FILE.write_text(json.dumps(cache, indent=1))
+    return nxt
+
+def earnings_soon(ticker, today):
+    n = next_earnings(ticker, today)
+    if n and 0 <= (dt.date.fromisoformat(n) - dt.date.fromisoformat(today)).days <= EARNINGS_BLOCK_DAYS: return n
+    return None
+
+# ---------- risk manager: every new trade must PASS ----------
+def risk_check(s, p, entry, stop, qty, eq, new_today):
+    bucket = BUCKET_OF.get(p["ticker"], "Other")
+    if s["cash"] < entry: return False, "not enough cash left"
+    if qty < 1: return False, "position would be under 1 share with the 1% risk rule"
+    if len(s["open"]) >= MAX_OPEN: return False, f"already holding {MAX_OPEN} positions"
+    if sum(BUCKET_OF.get(o["ticker"], "Other") == bucket for o in s["open"]) >= MAX_PER_BUCKET:
+        return False, f"already holding {MAX_PER_BUCKET} positions in {bucket}"
+    if new_today >= MAX_NEW_PER_DAY: return False, f"already opened {MAX_NEW_PER_DAY} trades today"
+    last = s.get("last_equity")
+    if last and eq / last - 1 < -DAILY_LOSS_LIMIT:
+        return False, f"account is down {abs(eq / last - 1) * 100:.1f}% since the last run (limit {DAILY_LOSS_LIMIT * 100:.0f}%)"
+    risk = qty * (entry - stop); risk_pct = risk / eq * 100
+    if risk_pct > RISK_PER_TRADE * 100 * 1.05: return False, f"risk of {risk_pct:.2f}% is over the {RISK_PER_TRADE * 100:.0f}% limit"
+    if REWARD_RISK < MIN_REWARD_RISK: return False, "reward to risk is too low"
+    return True, (f"PASS: risks {risk_pct:.2f}% (${risk:,.0f}), reward-to-risk {REWARD_RISK}:1, position {qty * entry / eq * 100:.0f}% "
+                  f"of account, slot {len(s['open']) + 1} of {MAX_OPEN}, new trade {new_today + 1} of {MAX_NEW_PER_DAY} today")
+
+# ---------- chart scanner: extra setups (logged for research, not traded) ----------
+def extra_setups(f):
+    r, r0 = f.iloc[-1], f.iloc[-2]
+    out = []
+    if r["Close"] > r["sma50"] and r["sma20"] > r["sma50"] and 40 <= r["rsi"] <= 50 and r["Close"] < r["sma20"]: out.append("pullback")
+    if r0["rsi"] < 35 and r["Close"] > r0["Close"]: out.append("oversold_bounce")
+    return out
+
 # ---------- state ----------
 def load_state():
     if STATE_FILE.exists(): return json.loads(STATE_FILE.read_text())
@@ -289,25 +344,31 @@ def run():
     NEWS_FILE.write_text(json.dumps(news, indent=1))
     stats = compute_impact(frames, news)
 
-    # 1) fill pending entries at today's open (trade phase only)
-    still = []
+    # 1) fill pending entries at today's open (trade phase only). Entry Timer and Risk Manager must both pass.
+    still = []; new_today = 0; blocks = []
     for p in s["pending"]:
         f = frames.get(p["ticker"])
         if f is None: continue
         if bar_date <= p["signal_date"]: still.append(p); continue   # not filled yet
         if phase != "trade": continue
         entry = float(f["Open"].iloc[-1]); stop = entry - ATR_STOP_MULT * p["atr"]
+        gap = entry / p["close"] - 1 if p.get("close") else 0.0
+        if gap > MAX_GAP_UP:                                          # Entry Timer: setup expired
+            s["notes"].append({"date": bar_date, "text": f"Entry Timer: EXPIRED {p['ticker']}. It opened {gap * 100:.1f}% above the signal close (limit {MAX_GAP_UP * 100:.0f}%), so the bot did not chase it."}); continue
         risk_ps = entry - stop
         if risk_ps <= 0: continue
         eq = equity(s, prices)
         qty = math.floor(min(RISK_PER_TRADE * eq / risk_ps, MAX_POSITION_PCT * eq / entry, s["cash"] / entry))
-        bucket = BUCKET_OF.get(p["ticker"], "Other")
-        if sum(BUCKET_OF.get(o["ticker"], "Other") == bucket for o in s["open"]) >= MAX_PER_BUCKET:
-            s["notes"].append({"date": bar_date, "text": f"Skipped {p['ticker']}: already holding {MAX_PER_BUCKET} positions in {bucket}."}); continue
-        if qty < 1 or len(s["open"]) >= MAX_OPEN: continue
-        s["cash"] -= qty * entry
-        s["open"].append({**p, "entry": entry, "stop": stop, "target": entry + REWARD_RISK * (entry - stop), "qty": qty, "open_date": bar_date, "days": 0})
+        ok, text = risk_check(s, p, entry, stop, qty, eq, new_today)
+        if not ok:
+            blocks.append(f"{p['ticker']} ({text})"); continue
+        new_today += 1; s["cash"] -= qty * entry
+        s["open"].append({**p, "entry": entry, "stop": stop, "target": entry + REWARD_RISK * (entry - stop), "qty": qty,
+                          "open_date": bar_date, "days": 0, "risk_check": text,
+                          "entry_status": f"TRIGGERED at the open (${entry:.2f}, {gap * 100:+.1f}% vs signal close)"})
     s["pending"] = still
+    if blocks:
+        s["notes"].append({"date": bar_date, "text": f"Risk Manager blocked {len(blocks)} entr{'y' if len(blocks) == 1 else 'ies'}: " + "; ".join(blocks[:6]) + ("..." if len(blocks) > 6 else "") + "."})
 
     # 2) manage open positions with today's bar (stop checked first = conservative)
     keep = []
@@ -325,14 +386,14 @@ def run():
         news_text = ("; ".join(f"[{n['category']}/{n['tone']}] {n['headline']} ({n['published']})" for n in nw[:3])
                      if nw else "no headlines were recorded for this stock while the trade was open.") + \
                     " Possible influence only; this does not prove the news caused the move."
-        t = {"id": s["next_id"], "ticker": p["ticker"], "signal_date": p["signal_date"], "fill_date": p["open_date"], "news_context": p.get("news", []), "news_during": [f"{n['headline']} ({n['published']})" for n in nw[:5]], "date": bar_date, "qty": p["qty"],
+        t = {"id": s["next_id"], "ticker": p["ticker"], "signal_date": p["signal_date"], "fill_date": p["open_date"], "risk_check": p.get("risk_check", ""), "entry_status": p.get("entry_status", ""), "news_context": p.get("news", []), "news_during": [f"{n['headline']} ({n['published']})" for n in nw[:5]], "date": bar_date, "qty": p["qty"],
              "entry": p["entry"], "exit": exit_px, "stop": p["stop"], "target": p["target"], "signals": p["signals"],
              "exit_reason": reason, "days_held": p["days"], "pnl": (exit_px - p["entry"]) * p["qty"]}
         s["next_id"] += 1; t["review"] = review(t, news_text); s["closed"].append(t)
     s["open"] = keep
 
     # 3) score every ticker; log what the bot saw; queue entries during trade phase
-    new_log = not LOG_FILE.exists(); hits = []
+    new_log = not LOG_FILE.exists(); hits = []; setups = {"breakout": [], "pullback": [], "oversold_bounce": []}
     with LOG_FILE.open("a") as lf:
         if new_log: lf.write("date,ticker,close,sma20,sma50,rsi,atr,trend,breakout,volume_spike,rsi_ok,market_ok,signal\n")
         for t, f in frames.items():
@@ -341,19 +402,32 @@ def run():
             checks, r = evaluate(f, market_ok); sig = is_signal(checks)
             lf.write(f"{bar_date},{t},{r['Close']:.2f},{r['sma20']:.2f},{r['sma50']:.2f},{r['rsi']:.1f},{r['atr']:.2f},"
                      + ",".join(str(int(v)) for v in checks.values()) + f",{int(sig)}\n")
+            if len(f) > 2 and t != MARKET_TICKER:
+                for name in extra_setups(f): setups[name].append(t)
             if sig:
                 hits.append(t)
+                if t != MARKET_TICKER: setups["breakout"].append(t)
                 held = {p["ticker"] for p in s["open"]} | {p["ticker"] for p in s["pending"]}
                 if phase == "trade" and t not in held and t != MARKET_TICKER:
                     blocked, reason, ctx = news_gate(news, stats, t, bar_date)
                     if blocked:
                         s["notes"].append({"date": bar_date, "text": f"Skipped {t}: entry rules met but {reason}."}); continue
+                    soon = earnings_soon(t, bar_date)
+                    if soon:
+                        s["notes"].append({"date": bar_date, "text": f"Skipped {t}: entry rules met but it reports earnings on {soon} (within {EARNINGS_BLOCK_DAYS} days)."}); continue
                     sigs = [k for k, v in checks.items() if v]
                     if any(n["tone"] == "positive" for n in recent_news(news, t, bar_date)): sigs.append("News catalyst")
-                    s["pending"].append({"ticker": t, "signal_date": bar_date, "atr": float(r["atr"]), "signals": sigs, "news": ctx})
+                    s["pending"].append({"ticker": t, "signal_date": bar_date, "atr": float(r["atr"]), "signals": sigs, "news": ctx, "close": float(r["Close"])})
+    SCAN_FILE.write_text(json.dumps({"date": bar_date, "setups": setups, "about": {
+        "breakout": "Met every entry rule today (the only setup the bot trades).",
+        "pullback": "Uptrend that dipped toward its 20-day average with a cooling RSI. Logged for research, not traded.",
+        "oversold_bounce": "RSI was below 35 yesterday and the stock closed higher today. Logged for research, not traded."}}, indent=1))
+    earn_txt = "; ".join(f"{t} reports {next_earnings(t, bar_date) or 'date not found'}" for t in hits[:8] if t != MARKET_TICKER)
     s["notes"].append({"date": bar_date, "text": f"Day {day} ({phase} phase): scored {len(frames)} tickers; "
                        f"{len(hits)} met entry rules ({', '.join(hits) or 'none'}). Market filter: {'on' if market_ok else 'off'}. "
-                       f"News: {added} new headlines saved, {stats['measured']} of {stats['headlines']} measured against price moves."})
+                       f"News: {added} new headlines saved, {stats['measured']} of {stats['headlines']} measured against price moves."
+                       + (f" Earnings check on today's signals: {earn_txt}." if earn_txt else "")})
+    s["last_equity"] = equity(s, prices)
     s["last_bar"] = bar_date; s["tickers"] = list(frames); save_state(s); export(s, prices)
     print(f"{bar_date} | day {day} | phase: {phase} | equity ${equity(s, prices):,.2f} | open {len(s['open'])} | closed {len(s['closed'])}")
 
@@ -365,11 +439,12 @@ def export(s, prices):
             "in": round(t["entry"], 2), "out": round(t["exit"], 2), "stop": round(t["stop"], 2), "target": round(t["target"], 2),
             "conf": "Medium", "signals": t["signals"], "signalDate": t["signal_date"], "fillDate": t["fill_date"],
             "newsContext": t.get("news_context", []), "newsDuring": t.get("news_during", []),
+            "riskCheck": t.get("risk_check", ""), "entryStatus": t.get("entry_status", ""),
             "why": f"Rules agreed on {t['signal_date']}: {', '.join(t['signals'])}. Filled {t['fill_date']}, closed {t['date']} ({t['exit_reason']}).", "review": t["review"]})
     stats = json.loads(STATS_FILE.read_text()) if STATS_FILE.exists() else None
     open_pos = [{"ticker": p["ticker"], "qty": p["qty"], "entry": round(p["entry"], 2), "stop": round(p["stop"], 2),
                  "target": round(p["target"], 2), "fillDate": p["open_date"], "signalDate": p["signal_date"],
-                 "signals": p["signals"], "news": p.get("news", []),
+                 "signals": p["signals"], "news": p.get("news", []), "riskCheck": p.get("risk_check", ""), "entryStatus": p.get("entry_status", ""),
                  "last": round(prices.get(p["ticker"], p["entry"]), 2)} for p in s["open"]]
     pending = [{"ticker": p["ticker"], "signalDate": p["signal_date"], "signals": p["signals"]} for p in s["pending"]]
     OUT_FILE.write_text(json.dumps({"start": s["start"], "trades": trades, "notes": s["notes"][::-1],
@@ -379,4 +454,8 @@ def export(s, prices):
 if __name__ == "__main__":
     if "--status" in sys.argv:
         s = load_state(); print(f"Start {s['start']} | cash ${s['cash']:,.2f} | open {len(s['open'])} | closed {len(s['closed'])}")
-    else: run()
+    else:
+        run()
+        try:                                   # historical test: first day, then every Monday (see backtest.py)
+            import backtest; backtest.maybe_run()
+        except Exception as e: print(f"backtest skipped: {e}")

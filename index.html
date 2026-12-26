@@ -138,11 +138,13 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
     <button data-t="trades">Paper trades</button>
     <button data-t="data">Data log</button>
     <button data-t="news">News impact</button>
+    <button data-t="backtest">Backtest</button>
     <button data-t="journal">Journal</button>
   </nav>
 
   <!-- MARKETS -->
   <div class="panel on" id="markets">
+    <div class="glass pad" id="scanBox" style="margin-bottom:18px;display:none"></div>
     <div class="markets">
       <div class="glass list" id="list"></div>
       <div class="glass detail" id="detail"><div class="empty">Pick an index or a stock to see what the bot has logged for it.</div></div>
@@ -195,6 +197,11 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
       <h3>Headline log</h3>
       <div id="nlog"></div>
     </div>
+  </div>
+
+  <!-- BACKTEST -->
+  <div class="panel" id="backtest">
+    <div class="glass pad" id="btBox"></div>
   </div>
 
   <!-- DATA -->
@@ -411,6 +418,7 @@ function renderOpen(){
     h+=`<div class="scroll"><table><tr><th>Ticker</th><th>Shares</th><th>Filled</th><th>Entry</th><th>Last</th><th>Stop</th><th>Target</th><th>Money in</th><th>Open P/L</th></tr>`+
     P.map(p=>{const pl=(p.last-p.entry)*p.qty;return `<tr><td><b>${esc(p.ticker)}</b></td><td>${p.qty}</td><td>${esc(p.fillDate)}</td><td>${p.entry.toFixed(2)}</td><td>${p.last.toFixed(2)}</td><td>${p.stop.toFixed(2)}</td><td>${p.target.toFixed(2)}</td><td>${usd(p.entry*p.qty)}</td><td class="${pl>=0?"up":"down"}"><b>${usdS(pl)}</b></td></tr>`}).join("")+`</table></div>`;
   }
+  if(P.length) h+=P.filter(p=>p.riskCheck).map(p=>`<p class="fine" style="margin:6px 0 0"><b>${esc(p.ticker)}</b>: ${esc(p.entryStatus||"")} ${esc(p.riskCheck)}</p>`).join("");
   if(W.length) h+=`<p class="name" style="margin-top:10px">Waiting to fill at the next open: ${W.map(w=>esc(w.ticker)).join(", ")}</p>`;
   if(!P.length&&!W.length) h=`<p class="name">No open positions. The bot opens and closes paper trades by itself once paper trading starts on trading day 31. Each trade appears here and in the list below, with its own journal entry.</p>`;
   if(typeof S.cash==="number") h+=`<p class="fine">Cash available: ${usd(S.cash)}</p>`;
@@ -431,6 +439,7 @@ function overview(t){
     <span class="tag ${p>0?"w":"l"}">${p>0?"Win":"Loss"}</span> <b style="margin-left:6px">${esc(t.ticker)} ${t.side.toLowerCase()}, ${t.qty} shares</b>
     <h4>What the bot looked at</h4>${t.signals.length?t.signals.map(s=>`<span class="chip">${esc(s)}</span>`).join(""):'<span class="name">No signals recorded</span>'}
     <h4>Timeline</h4><p>${t.signalDate?"Signal "+esc(t.signalDate)+" → ":""}Filled ${esc(t.fillDate||"not recorded")} → Closed ${esc(t.date)}</p>
+    <h4>Checks before entry</h4><p>${esc(t.entryStatus||"Not recorded")}</p><p>${esc(t.riskCheck||"")}</p>
     <h4>News the bot saw</h4>${(t.newsContext&&t.newsContext.length)?t.newsContext.map(n=>`<p>• ${esc(n)}</p>`).join(""):'<span class="name">No relevant headlines in the 2 days before entry</span>'}
     ${(t.newsDuring&&t.newsDuring.length)?`<h4>News while the trade was open (possible influence, not proof)</h4>`+t.newsDuring.map(n=>`<p>• ${esc(n)}</p>`).join(""):""}
     <h4>Why it took the trade</h4><p>${esc(t.why)||'<span class="name">No reason recorded</span>'}</p>
@@ -544,6 +553,58 @@ function saveHeadlines(t,info){
     S.newsLog.push({ticker:t,headline:x.headline,source:x.source||"",published:d,category:g.category,tone:g.tone,seen_on:d}); n++; });
   renderNews(); return n;
 }
+
+
+/* scanner */
+function renderScan(){
+  const sc=S.scan, box=$("scanBox"); if(!sc||!sc.setups){ box.style.display="none"; return; }
+  const names={breakout:"Breakout (the setup the bot trades)",pullback:"Pullback in an uptrend",oversold_bounce:"Oversold bounce"};
+  box.style.display="block";
+  box.innerHTML=`<h3 style="margin-top:0">Today's scan <span class="name" style="font-weight:400">· ${esc(sc.date)}</span></h3>`+Object.entries(names).map(([k,v])=>{
+    const L=(sc.setups[k]||[]); return `<p style="margin:8px 0 2px"><b>${v}</b> <span class="name">(${L.length})</span></p><p class="fine" style="margin:0 0 6px">${esc((sc.about||{})[k]||"")}</p><p>${L.length?L.map(t=>`<button type="button" class="chip fchip" data-pick="${esc(t)}">${esc(t)}</button>`).join(""):'<span class="name">None today</span>'}</p>`;}).join("");
+}
+$("scanBox").addEventListener("click",e=>{ const b=e.target.closest("[data-pick]"); if(b) pick(b.dataset.pick); });
+
+/* backtest */
+function renderBacktest(){
+  const B=S.backtest, box=$("btBox");
+  const intro=`<h3 style="margin-top:0">How the bot's rules would have done in the past</h3>
+    <p class="name">Before the bot trades for real (on paper), it replays its exact entry, stop and target rules over about 3 years of past prices for every stock on its list. Then it shuffles those past results 10,000 times to show a range of possible outcomes. <b>This is a historical test, not live results and not a forecast.</b></p>`;
+  if(!B||!B.overall||!B.overall.n){ box.innerHTML=intro+`<div class="empty" style="padding:30px 0">No backtest yet. The bot runs it automatically the next time it runs, then again every Monday.</div>`; return; }
+  const o=B.overall, mc=B.monte_carlo, f=v=>v==null?"–":v;
+  const sg=v=>(v>=0?"+":"")+v;
+  let h=intro+`<div class="stats">
+    <div class="stat"><b>${o.n}</b><span>past trades tested</span></div>
+    <div class="stat"><b>${o.win_rate}%</b><span>won</span></div>
+    <div class="stat"><b>${sg(o.avg_r)}R</b><span>average result per trade</span></div>
+    <div class="stat"><b>${f(o.profit_factor)}</b><span>profit factor</span></div>
+    <div class="stat"><b>${o.longest_losing_streak}</b><span>longest losing streak</span></div></div>
+    <p class="fine" style="margin-top:0">"R" is one unit of risk. If the bot risks $200 on a trade, +1.5R means it made $300 and -1R means it lost $200. "Profit factor" is total won divided by total lost, so above 1 means it came out ahead.</p>`;
+  const half=(n,x)=>x&&x.n?`<tr><td>${n}</td><td>${x.n}</td><td>${x.win_rate}%</td><td class="${x.avg_r>=0?"up":"down"}"><b>${sg(x.avg_r)}R</b></td></tr>`:"";
+  h+=`<h3>Is it consistent?</h3><div class="scroll"><table><tr><th>Period</th><th>Trades</th><th>Won</th><th>Average</th></tr>${half("Older half",B.older_half)}${half("Newer half",B.newer_half)}</table></div>
+    <p class="fine">If the two halves look very different, the rules may only have worked in one kind of market.</p>`;
+  if(mc){
+    const p=mc.percentiles_return_pct, hist=mc.histogram, mx=Math.max(...hist.counts);
+    const bars=hist.counts.map((c,i)=>`<div title="${hist.edges[i]}% to ${hist.edges[i+1]}%" style="flex:1;height:${Math.max(2,c/mx*100)}%;background:${hist.edges[i+1]<=0?"var(--loss)":"var(--win)"};opacity:.8;border-radius:3px 3px 0 0"></div>`).join("");
+    h+=`<h3>${mc.sims.toLocaleString()} simulated ${mc.trades_per_sim}-trade stretches</h3>
+    <p class="name">Each simulation draws ${mc.trades_per_sim} past trade results at random and risks ${mc.risk_per_trade_pct}% of the account on each.</p>
+    <div class="stats">
+      <div class="stat"><b class="${p.p50>=0?"up":"down"}">${sg(p.p50)}%</b><span>typical (median) result</span></div>
+      <div class="stat"><b>${sg(p.p5)}% to ${sg(p.p95)}%</b><span>range for 90% of runs</span></div>
+      <div class="stat"><b>${mc.prob_profit_pct}%</b><span>of runs ended in profit</span></div>
+      <div class="stat"><b>${mc.prob_drawdown_over_10pct}%</b><span>of runs dropped over 10% at some point</span></div></div>
+    <div style="display:flex;align-items:flex-end;gap:3px;height:130px;margin:8px 0 4px">${bars}</div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)"><span>${hist.edges[0]}%</span><span>Final return after ${mc.trades_per_sim} trades</span><span>${hist.edges[hist.edges.length-1]}%</span></div>`;
+  }
+  const rows=Object.entries(B.by_bucket||{}).filter(([k,v])=>v.n>=5).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.n}</td><td>${v.win_rate}%</td><td class="${v.avg_r>=0?"up":"down"}"><b>${sg(v.avg_r)}R</b></td></tr>`).join("");
+  if(rows) h+=`<h3>By area of the market</h3><div class="scroll"><table><tr><th>Area</th><th>Trades</th><th>Won</th><th>Average</th></tr>${rows}</table></div>`;
+  const rec=(B.recent_trades||[]).map(t=>`<tr><td>${esc(t.entry_date)}</td><td><b>${esc(t.ticker)}</b></td><td>${t.entry.toFixed(2)}</td><td>${t.exit.toFixed(2)}</td><td>${esc(t.reason)}</td><td class="${t.r>=0?"up":"down"}"><b>${sg(t.r)}R</b></td></tr>`).join("");
+  if(rec) h+=`<h3>Most recent past trades in the test</h3><div class="scroll"><table><tr><th>Entered</th><th>Stock</th><th>In</th><th>Out</th><th>How it ended</th><th>Result</th></tr>${rec}</table></div>`;
+  h+=`<h3>What this test leaves out</h3><ul style="margin:6px 0 0 18px;color:var(--muted)">${(B.assumptions||[]).map(a=>`<li>${esc(a)}</li>`).join("")}</ul>
+    <p class="fine">Tested ${B.tickers_tested} stocks and funds, ${esc(B.first_trade||"")} to ${esc(B.last_trade||"")}. Last run ${esc(B.generated||"")}. The idea of replaying outcomes before risking money comes from the open-source <a href="https://github.com/Jakeschincariol/day-trader-skill" target="_blank" rel="noopener" style="color:var(--cyan)">day-trader-skill</a> by Jake Schincariol (MIT license). This version is rewritten for daily prices.</p>`;
+  box.innerHTML=h;
+}
+
 /* data log */
 const TICKERS = GROUPS.flatMap(g=>g[1].map(i=>i[0]));
 const today = () => new Date().toISOString().slice(0,10);
@@ -614,6 +675,8 @@ async function loadLatest(base,quiet){
     const r=await fetch(base+"tracker_import.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) throw new Error("no json");
     applyImport(await r.json());
     const c=await fetch(base+"bot_data/data_log.csv?t="+Date.now(),{cache:"no-store"}); if(c.ok) applyCsv(await c.text());
+    try{ const sc=await fetch(base+"scanner.json?t="+Date.now(),{cache:"no-store"}); if(sc.ok){ S.scan=await sc.json(); renderScan(); } }catch(e){}
+    try{ const bt=await fetch(base+"backtest.json?t="+Date.now(),{cache:"no-store"}); if(bt.ok){ S.backtest=await bt.json(); renderBacktest(); } }catch(e){}
     const last=(S.notes[0]||{}).date||"";
     $("liveNote").textContent="Showing the bot's latest saved results"+(last?" (last run "+last+")":"")+".";
     return true;
@@ -621,7 +684,7 @@ async function loadLatest(base,quiet){
 }
 $("ghBtn").onclick=()=>loadLatest(RAW,false);
 
-render(); renderData(); renderNews();
+render(); renderData(); renderNews(); renderBacktest(); renderScan();
 if(HOSTED){ document.body.classList.add("hosted"); $("manualCard").style.display="none";
   $("dataIntro").textContent="Every row was logged by the bot after a market close. It records the closing price and the checks it ran (trend, breakout, volume, RSI, market).";
   document.querySelectorAll("#journal h3").forEach(h=>{ if(h.textContent==="General notes") h.textContent="Bot's daily log"; }); }
