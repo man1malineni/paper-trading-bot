@@ -1,0 +1,382 @@
+{
+ "generated": "2026-12-26",
+ "years": 3,
+ "tickers_tested": 94,
+ "first_trade": "2024-03-25",
+ "last_trade": "2026-11-12",
+ "overall": {
+  "n": 1102,
+  "win_rate": 45.2,
+  "avg_r": 0.011,
+  "avg_win_r": 1.16,
+  "avg_loss_r": -0.94,
+  "profit_factor": 1.02,
+  "longest_losing_streak": 24
+ },
+ "older_half": {
+  "n": 551,
+  "win_rate": 48.1,
+  "avg_r": 0.066,
+  "avg_win_r": 1.15,
+  "avg_loss_r": -0.94,
+  "profit_factor": 1.14,
+  "longest_losing_streak": 18
+ },
+ "newer_half": {
+  "n": 551,
+  "win_rate": 42.3,
+  "avg_r": -0.045,
+  "avg_win_r": 1.16,
+  "avg_loss_r": -0.93,
+  "profit_factor": 0.92,
+  "longest_losing_streak": 24
+ },
+ "by_bucket": {
+  "Technology": {
+   "n": 299,
+   "win_rate": 46.8,
+   "avg_r": 0.07,
+   "avg_win_r": 1.24,
+   "avg_loss_r": -0.96,
+   "profit_factor": 1.14,
+   "longest_losing_streak": 14
+  },
+  "Consumer": {
+   "n": 122,
+   "win_rate": 41.8,
+   "avg_r": -0.076,
+   "avg_win_r": 1.07,
+   "avg_loss_r": -0.9,
+   "profit_factor": 0.86,
+   "longest_losing_streak": 10
+  },
+  "Beauty & consumer brands": {
+   "n": 95,
+   "win_rate": 41.1,
+   "avg_r": -0.089,
+   "avg_win_r": 1.12,
+   "avg_loss_r": -0.93,
+   "profit_factor": 0.84,
+   "longest_losing_streak": 6
+  },
+  "Financials": {
+   "n": 90,
+   "win_rate": 44.4,
+   "avg_r": 0.016,
+   "avg_win_r": 1.14,
+   "avg_loss_r": -0.88,
+   "profit_factor": 1.03,
+   "longest_losing_streak": 7
+  },
+  "Healthcare": {
+   "n": 85,
+   "win_rate": 54.1,
+   "avg_r": 0.19,
+   "avg_win_r": 1.18,
+   "avg_loss_r": -0.97,
+   "profit_factor": 1.43,
+   "longest_losing_streak": 7
+  },
+  "Bonds, gold, international": {
+   "n": 85,
+   "win_rate": 48.2,
+   "avg_r": 0.04,
+   "avg_win_r": 1.19,
+   "avg_loss_r": -1.03,
+   "profit_factor": 1.08,
+   "longest_losing_streak": 7
+  },
+  "Industrials": {
+   "n": 77,
+   "win_rate": 41.6,
+   "avg_r": -0.088,
+   "avg_win_r": 1.15,
+   "avg_loss_r": -0.97,
+   "profit_factor": 0.84,
+   "longest_losing_streak": 12
+  },
+  "Utilities & real estate": {
+   "n": 60,
+   "win_rate": 33.3,
+   "avg_r": -0.18,
+   "avg_win_r": 1.18,
+   "avg_loss_r": -0.86,
+   "profit_factor": 0.69,
+   "longest_losing_streak": 11
+  },
+  "Indexes": {
+   "n": 49,
+   "win_rate": 40.8,
+   "avg_r": -0.224,
+   "avg_win_r": 0.84,
+   "avg_loss_r": -0.96,
+   "profit_factor": 0.61,
+   "longest_losing_streak": 6
+  },
+  "Materials": {
+   "n": 42,
+   "win_rate": 52.4,
+   "avg_r": 0.24,
+   "avg_win_r": 1.17,
+   "avg_loss_r": -0.78,
+   "profit_factor": 1.65,
+   "longest_losing_streak": 4
+  },
+  "Staples": {
+   "n": 36,
+   "win_rate": 41.7,
+   "avg_r": -0.061,
+   "avg_win_r": 1.14,
+   "avg_loss_r": -0.92,
+   "profit_factor": 0.89,
+   "longest_losing_streak": 5
+  },
+  "Energy": {
+   "n": 32,
+   "win_rate": 53.1,
+   "avg_r": 0.217,
+   "avg_win_r": 1.26,
+   "avg_loss_r": -0.96,
+   "profit_factor": 1.48,
+   "longest_losing_streak": 4
+  },
+  "Communication": {
+   "n": 30,
+   "win_rate": 50.0,
+   "avg_r": 0.041,
+   "avg_win_r": 1.05,
+   "avg_loss_r": -0.97,
+   "profit_factor": 1.08,
+   "longest_losing_streak": 3
+  }
+ },
+ "monte_carlo": {
+  "sims": 10000,
+  "trades_per_sim": 25,
+  "risk_per_trade_pct": 1.0,
+  "seed": 7,
+  "percentiles_return_pct": {
+   "p5": -8.76,
+   "p25": -3.77,
+   "p50": -0.08,
+   "p75": 3.9,
+   "p95": 9.98
+  },
+  "prob_profit_pct": 49.4,
+  "prob_drawdown_over_10pct": 7.6,
+  "histogram": {
+   "edges": [
+    -18.53,
+    -16.78,
+    -15.02,
+    -13.27,
+    -11.52,
+    -9.76,
+    -8.01,
+    -6.26,
+    -4.51,
+    -2.75,
+    -1.0,
+    0.75,
+    2.51,
+    4.26,
+    6.01,
+    7.76,
+    9.52,
+    11.27,
+    13.02,
+    14.78,
+    16.53,
+    18.28,
+    20.04,
+    21.79,
+    23.54
+   ],
+   "counts": [
+    2,
+    10,
+    35,
+    87,
+    189,
+    350,
+    596,
+    822,
+    1039,
+    1231,
+    1176,
+    1135,
+    1012,
+    758,
+    576,
+    395,
+    265,
+    142,
+    94,
+    49,
+    21,
+    8,
+    5,
+    3
+   ]
+  }
+ },
+ "recent_trades": [
+  {
+   "ticker": "AGG",
+   "signal": "2026-11-04",
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-12",
+   "entry": 95.52,
+   "exit": 94.77,
+   "r": -1.0,
+   "reason": "stop"
+  },
+  {
+   "ticker": "DIS",
+   "signal": "2026-11-04",
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-06",
+   "entry": 118.95,
+   "exit": 113.56,
+   "r": -1.205,
+   "reason": "stop"
+  },
+  {
+   "ticker": "LIN",
+   "signal": "2026-11-04",
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-06",
+   "entry": 529.73,
+   "exit": 509.3,
+   "r": -1.145,
+   "reason": "stop"
+  },
+  {
+   "ticker": "NEE",
+   "signal": "2026-11-04",
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-06",
+   "entry": 89.29,
+   "exit": 85.52,
+   "r": -1.0,
+   "reason": "stop"
+  },
+  {
+   "ticker": "UPS",
+   "signal": "2026-11-04",
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-06",
+   "entry": 112.44,
+   "exit": 107.1,
+   "r": -1.0,
+   "reason": "stop"
+  },
+  {
+   "ticker": "HON",
+   "signal": "2026-11-04",
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-05",
+   "entry": 227.38,
+   "exit": 215.28,
+   "r": -1.0,
+   "reason": "stop"
+  },
+  {
+   "ticker": "XLP",
+   "signal": "2026-11-04",
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-06",
+   "entry": 92.01,
+   "exit": 88.11,
+   "r": -1.236,
+   "reason": "stop"
+  },
+  {
+   "ticker": "PEP",
+   "signal": "2026-11-04",
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-19",
+   "entry": 142.52,
+   "exit": 135.9,
+   "r": -1.0,
+   "reason": "stop"
+  },
+  {
+   "ticker": "PG",
+   "signal": "2026-11-04",
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-27",
+   "entry": 169.0,
+   "exit": 172.86,
+   "r": 0.561,
+   "reason": "time"
+  },
+  {
+   "ticker": "ANF",
+   "signal": "2026-11-04",
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-06",
+   "entry": 170.04,
+   "exit": 155.74,
+   "r": -1.07,
+   "reason": "stop"
+  },
+  {
+   "ticker": "DECK",
+   "signal": "2026-11-04",
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-16",
+   "entry": 89.99,
+   "exit": 83.53,
+   "r": -1.0,
+   "reason": "stop"
+  },
+  {
+   "ticker": "ONON",
+   "signal": "2026-11-04",
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-10",
+   "entry": 38.42,
+   "exit": 34.72,
+   "r": -1.285,
+   "reason": "stop"
+  },
+  {
+   "ticker": "MNST",
+   "signal": "2026-11-04",
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-06",
+   "entry": 49.5,
+   "exit": 44.04,
+   "r": -2.424,
+   "reason": "stop"
+  },
+  {
+   "ticker": "ULTA",
+   "signal": "2026-11-04",
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-19",
+   "entry": 668.0,
+   "exit": 630.6,
+   "r": -1.0,
+   "reason": "stop"
+  },
+  {
+   "ticker": "XLY",
+   "signal": "2026-11-04",
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-05",
+   "entry": 122.37,
+   "exit": 117.97,
+   "r": -1.0,
+   "reason": "stop"
+  }
+ ],
+ "assumptions": [
+  "Same entry, stop, target, 15-day time limit and gap-up skip rule as the live bot, tested on daily prices.",
+  "Each signal is tested on its own. Portfolio limits, the daily loss limit and the earnings check are not part of this test.",
+  "Stop checked before target on the same day. A gap below the stop fills at the open.",
+  "No fees or slippage. Uses today's stock list, so failed companies are missing (survivorship bias).",
+  "The simulation resamples past trade results at random. It is not a forecast."
+ ]
+}
