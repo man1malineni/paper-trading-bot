@@ -12,9 +12,13 @@
   {
    "date": "2026-12-24",
    "text": "Added 83 tickers to the watchlist (DIA, IWM, AMD, TSM, QCOM, MU, INTC, CRM, ADBE, PLTR, IBM, CSCO, UBER, XLK, SMH, JPM, V, MA, BAC, GS, BRK-B, XLF, LLY, UNH, JNJ, PFE, MRK, ABBV, TMO, XLV, WMT, COST, HD, MCD, NKE, SBUX, TGT, LOW, TJX, ROST, CMG, XLY, ELF, ULTA, EL, LULU, CELH, MNST, ONON, DECK, CROX, ANF, KO, PG, PEP, XLP, XOM, CVX, COP, XLE, CAT, BA, GE, HON, UPS, XLI, NEE, DUK, XLU, PLD, AMT, XLRE, LIN, FCX, NEM, DIS, T, VZ, TLT, AGG, GLD, EFA, EEM); logged today's data and 826 headlines for them. They are tracked from today, not earlier."
+  },
+  {
+   "date": "2026-12-28",
+   "text": "Day 2 (collect phase): scored 95 tickers; 1 met entry rules (BRK-B). Market filter: on. News: 649 new headlines saved, 936 of 1595 measured against price moves. Earnings check on today's signals: BRK-B reports 2027-03-01."
   }
  ],
- "last_bar": "2026-12-24",
+ "last_bar": "2026-12-28",
  "next_id": 1,
  "tickers": [
   "SPY",
@@ -112,5 +116,6 @@
   "GLD",
   "EFA",
   "EEM"
- ]
+ ],
+ "last_equity": 20000.0
 }

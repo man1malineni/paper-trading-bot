@@ -1,33 +1,69 @@
 {
- "headlines": 120,
- "measured": 4,
+ "headlines": 1595,
+ "measured": 936,
  "min_n": 10,
  "by_category": {
-  "macro/market": {
-   "n": 1,
-   "avg_abnormal_pct": 0.16,
-   "pct_up": 100,
-   "enough_data": false
+  "product/AI": {
+   "n": 66,
+   "avg_abnormal_pct": -0.33,
+   "pct_up": 44,
+   "enough_data": true
+  },
+  "deal": {
+   "n": 20,
+   "avg_abnormal_pct": -0.15,
+   "pct_up": 70,
+   "enough_data": true
+  },
+  "earnings": {
+   "n": 40,
+   "avg_abnormal_pct": -0.31,
+   "pct_up": 48,
+   "enough_data": true
   },
   "other": {
-   "n": 3,
-   "avg_abnormal_pct": 0.14,
-   "pct_up": 100,
-   "enough_data": false
+   "n": 755,
+   "avg_abnormal_pct": -0.13,
+   "pct_up": 53,
+   "enough_data": true
+  },
+  "analyst": {
+   "n": 17,
+   "avg_abnormal_pct": -1.26,
+   "pct_up": 41,
+   "enough_data": true
+  },
+  "macro/market": {
+   "n": 19,
+   "avg_abnormal_pct": -0.4,
+   "pct_up": 53,
+   "enough_data": true
+  },
+  "legal/regulatory": {
+   "n": 19,
+   "avg_abnormal_pct": -0.63,
+   "pct_up": 53,
+   "enough_data": true
   }
  },
  "by_tone": {
+  "negative": {
+   "n": 69,
+   "avg_abnormal_pct": -0.23,
+   "pct_up": 46,
+   "enough_data": true
+  },
   "positive": {
-   "n": 1,
-   "avg_abnormal_pct": 0.09,
-   "pct_up": 100,
-   "enough_data": false
+   "n": 216,
+   "avg_abnormal_pct": -0.11,
+   "pct_up": 57,
+   "enough_data": true
   },
   "neutral": {
-   "n": 3,
-   "avg_abnormal_pct": 0.16,
-   "pct_up": 100,
-   "enough_data": false
+   "n": 651,
+   "avg_abnormal_pct": -0.21,
+   "pct_up": 51,
+   "enough_data": true
   }
  }
 }

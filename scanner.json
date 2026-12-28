@@ -1,0 +1,27 @@
+{
+ "date": "2026-12-28",
+ "setups": {
+  "breakout": [
+   "BRK-B"
+  ],
+  "pullback": [
+   "CMG"
+  ],
+  "oversold_bounce": [
+   "JNJ",
+   "PFE",
+   "COST",
+   "TGT",
+   "LOW",
+   "ROST",
+   "ELF",
+   "ONON",
+   "LIN"
+  ]
+ },
+ "about": {
+  "breakout": "Met every entry rule today (the only setup the bot trades).",
+  "pullback": "Uptrend that dipped toward its 20-day average with a cooling RSI. Logged for research, not traded.",
+  "oversold_bounce": "RSI was below 35 yesterday and the stock closed higher today. Logged for research, not traded."
+ }
+}
