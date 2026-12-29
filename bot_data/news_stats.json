@@ -1,68 +1,68 @@
 {
- "headlines": 1595,
- "measured": 936,
+ "headlines": 2123,
+ "measured": 1595,
  "min_n": 10,
  "by_category": {
-  "product/AI": {
-   "n": 66,
-   "avg_abnormal_pct": -0.33,
-   "pct_up": 44,
-   "enough_data": true
-  },
   "deal": {
-   "n": 20,
-   "avg_abnormal_pct": -0.15,
-   "pct_up": 70,
-   "enough_data": true
-  },
-  "earnings": {
-   "n": 40,
-   "avg_abnormal_pct": -0.31,
-   "pct_up": 48,
-   "enough_data": true
-  },
-  "other": {
-   "n": 755,
-   "avg_abnormal_pct": -0.13,
-   "pct_up": 53,
-   "enough_data": true
-  },
-  "analyst": {
-   "n": 17,
-   "avg_abnormal_pct": -1.26,
-   "pct_up": 41,
+   "n": 37,
+   "avg_abnormal_pct": -0.01,
+   "pct_up": 68,
    "enough_data": true
   },
   "macro/market": {
-   "n": 19,
-   "avg_abnormal_pct": -0.4,
-   "pct_up": 53,
+   "n": 28,
+   "avg_abnormal_pct": -0.2,
+   "pct_up": 57,
+   "enough_data": true
+  },
+  "earnings": {
+   "n": 75,
+   "avg_abnormal_pct": -0.36,
+   "pct_up": 44,
    "enough_data": true
   },
   "legal/regulatory": {
-   "n": 19,
-   "avg_abnormal_pct": -0.63,
-   "pct_up": 53,
+   "n": 30,
+   "avg_abnormal_pct": -0.68,
+   "pct_up": 43,
+   "enough_data": true
+  },
+  "product/AI": {
+   "n": 143,
+   "avg_abnormal_pct": -0.28,
+   "pct_up": 45,
+   "enough_data": true
+  },
+  "analyst": {
+   "n": 31,
+   "avg_abnormal_pct": -0.45,
+   "pct_up": 52,
+   "enough_data": true
+  },
+  "other": {
+   "n": 1251,
+   "avg_abnormal_pct": 0.0,
+   "pct_up": 56,
    "enough_data": true
   }
  },
  "by_tone": {
-  "negative": {
-   "n": 69,
-   "avg_abnormal_pct": -0.23,
-   "pct_up": 46,
+  "positive": {
+   "n": 369,
+   "avg_abnormal_pct": 0.06,
+   "pct_up": 59,
    "enough_data": true
   },
-  "positive": {
-   "n": 216,
-   "avg_abnormal_pct": -0.11,
-   "pct_up": 57,
+  "negative": {
+   "n": 142,
+   "avg_abnormal_pct": -0.2,
+   "pct_up": 47,
    "enough_data": true
   },
   "neutral": {
-   "n": 651,
-   "avg_abnormal_pct": -0.21,
-   "pct_up": 51,
+   "n": 1084,
+   "avg_abnormal_pct": -0.09,
+   "pct_up": 54,
    "enough_data": true
   }
  }

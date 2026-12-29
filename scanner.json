@@ -1,22 +1,21 @@
 {
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "setups": {
   "breakout": [
-   "BRK-B"
+   "MCD"
   ],
   "pullback": [
-   "CMG"
+   "CMG",
+   "CELH"
   ],
   "oversold_bounce": [
+   "CRM",
+   "LLY",
    "JNJ",
-   "PFE",
-   "COST",
-   "TGT",
    "LOW",
-   "ROST",
    "ELF",
-   "ONON",
-   "LIN"
+   "ULTA",
+   "EL"
   ]
  },
  "about": {

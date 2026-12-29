@@ -16,9 +16,13 @@
   {
    "date": "2026-12-28",
    "text": "Day 2 (collect phase): scored 95 tickers; 1 met entry rules (BRK-B). Market filter: on. News: 649 new headlines saved, 936 of 1595 measured against price moves. Earnings check on today's signals: BRK-B reports 2027-03-01."
+  },
+  {
+   "date": "2026-12-29",
+   "text": "Day 3 (collect phase): scored 95 tickers; 1 met entry rules (MCD). Market filter: on. News: 528 new headlines saved, 1595 of 2123 measured against price moves. Earnings check on today's signals: MCD reports 2027-02-11."
   }
  ],
- "last_bar": "2026-12-28",
+ "last_bar": "2026-12-29",
  "next_id": 1,
  "tickers": [
   "SPY",
