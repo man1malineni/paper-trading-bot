@@ -20,9 +20,13 @@
   {
    "date": "2026-12-29",
    "text": "Day 3 (collect phase): scored 95 tickers; 1 met entry rules (MCD). Market filter: on. News: 528 new headlines saved, 1595 of 2123 measured against price moves. Earnings check on today's signals: MCD reports 2027-02-11."
+  },
+  {
+   "date": "2026-12-30",
+   "text": "Day 4 (collect phase): scored 95 tickers; 0 met entry rules (none). Market filter: off. News: 575 new headlines saved, 2114 of 2698 measured against price moves."
   }
  ],
- "last_bar": "2026-12-29",
+ "last_bar": "2026-12-30",
  "next_id": 1,
  "tickers": [
   "SPY",

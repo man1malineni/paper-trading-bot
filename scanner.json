@@ -1,22 +1,14 @@
 {
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "setups": {
-  "breakout": [
-   "MCD"
-  ],
+  "breakout": [],
   "pullback": [
-   "CMG",
-   "CELH"
+   "COST",
+   "PG",
+   "DUK",
+   "XLU"
   ],
-  "oversold_bounce": [
-   "CRM",
-   "LLY",
-   "JNJ",
-   "LOW",
-   "ELF",
-   "ULTA",
-   "EL"
-  ]
+  "oversold_bounce": []
  },
  "about": {
   "breakout": "Met every entry rule today (the only setup the bot trades).",
