@@ -1,14 +1,15 @@
 {
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "setups": {
   "breakout": [],
   "pullback": [
    "COST",
-   "PG",
-   "DUK",
-   "XLU"
+   "PG"
   ],
-  "oversold_bounce": []
+  "oversold_bounce": [
+   "NEM",
+   "GLD"
+  ]
  },
  "about": {
   "breakout": "Met every entry rule today (the only setup the bot trades).",

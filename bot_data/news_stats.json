@@ -1,68 +1,68 @@
 {
- "headlines": 2698,
- "measured": 2114,
+ "headlines": 3189,
+ "measured": 2673,
  "min_n": 10,
  "by_category": {
-  "deal": {
-   "n": 40,
-   "avg_abnormal_pct": -0.02,
-   "pct_up": 65,
-   "enough_data": true
-  },
-  "macro/market": {
-   "n": 40,
-   "avg_abnormal_pct": -0.05,
-   "pct_up": 60,
-   "enough_data": true
-  },
-  "earnings": {
-   "n": 107,
-   "avg_abnormal_pct": -0.46,
-   "pct_up": 45,
+  "legal/regulatory": {
+   "n": 39,
+   "avg_abnormal_pct": -0.38,
+   "pct_up": 49,
    "enough_data": true
   },
   "analyst": {
-   "n": 35,
-   "avg_abnormal_pct": -0.28,
-   "pct_up": 51,
+   "n": 42,
+   "avg_abnormal_pct": -0.35,
+   "pct_up": 45,
    "enough_data": true
   },
-  "legal/regulatory": {
-   "n": 35,
-   "avg_abnormal_pct": -0.5,
-   "pct_up": 46,
-   "enough_data": true
-  },
-  "other": {
-   "n": 1657,
-   "avg_abnormal_pct": -0.03,
-   "pct_up": 56,
+  "deal": {
+   "n": 48,
+   "avg_abnormal_pct": -0.18,
+   "pct_up": 58,
    "enough_data": true
   },
   "product/AI": {
-   "n": 200,
-   "avg_abnormal_pct": -0.29,
+   "n": 268,
+   "avg_abnormal_pct": -0.25,
    "pct_up": 44,
+   "enough_data": true
+  },
+  "macro/market": {
+   "n": 49,
+   "avg_abnormal_pct": 0.04,
+   "pct_up": 55,
+   "enough_data": true
+  },
+  "earnings": {
+   "n": 136,
+   "avg_abnormal_pct": -0.29,
+   "pct_up": 49,
+   "enough_data": true
+  },
+  "other": {
+   "n": 2091,
+   "avg_abnormal_pct": 0.01,
+   "pct_up": 56,
    "enough_data": true
   }
  },
  "by_tone": {
-  "positive": {
-   "n": 457,
-   "avg_abnormal_pct": 0.1,
-   "pct_up": 60,
-   "enough_data": true
-  },
   "neutral": {
-   "n": 1439,
-   "avg_abnormal_pct": -0.11,
-   "pct_up": 54,
+   "n": 1835,
+   "avg_abnormal_pct": -0.07,
+   "pct_up": 53,
    "enough_data": true
   },
   "negative": {
-   "n": 218,
-   "avg_abnormal_pct": -0.3,
-   "pct_up": 45,
+   "n": 272,
+   "avg_abnormal_pct": -0.16,
+   "pct_up": 49,
+   "enough_data": true
+  },
+  "positive": {
+   "n": 566,
+   "avg_abnormal_pct": 0.1,
+   "pct_up": 58,
    "enough_data": true
   }
  }

@@ -24,9 +24,13 @@
   {
    "date": "2026-12-30",
    "text": "Day 4 (collect phase): scored 95 tickers; 0 met entry rules (none). Market filter: off. News: 575 new headlines saved, 2114 of 2698 measured against price moves."
+  },
+  {
+   "date": "2026-12-31",
+   "text": "Day 5 (collect phase): scored 95 tickers; 0 met entry rules (none). Market filter: off. News: 491 new headlines saved, 2673 of 3189 measured against price moves."
   }
  ],
- "last_bar": "2026-12-30",
+ "last_bar": "2026-12-31",
  "next_id": 1,
  "tickers": [
   "SPY",
